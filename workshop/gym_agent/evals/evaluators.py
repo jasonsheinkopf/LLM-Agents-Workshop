@@ -26,13 +26,13 @@ def booking_policy(*, output, expected_output, **_) -> Evaluation:
 
 def tool_use(*, output, expected_output, **_) -> Evaluation:
     """If the case expects a tool (e.g. check the schedule before answering), was it used?"""
-    # TODO(lab3): write this check, then delete the `raise` line below.
+    # TODO(unit3): write this check, then delete the `raise` line below.
     #   expected_output["tool"] is a tool name, or None when the case needs no tool.
     #   - None: the case passes.
     #   - A name: it passes only if that name is among the calls in output["tool_calls"], a list
     #     of {"name": ..., "status": ...}.
     #   Return Evaluation(name="tool_use", value=<True or False>, data_type="BOOLEAN", comment=<why>).
-    raise NotImplementedError("Lab 3: write tool_use (labs/03-evals/README.md)")
+    raise NotImplementedError("Unit 3: write tool_use (units/03-evals.md)")
 
 
 # --------------------------------------------------------------------------- LLM-as-a-judge
@@ -70,14 +70,14 @@ def judge_reply(client, *, turns: list[str], reply: str, facts: list[str], must_
         facts="\n".join(f"- {f}" for f in facts) or "- (nothing specific)",
         must_not="\n".join(f"- {m}" for m in must_not) or "- (nothing specific)",
     )
-    # TODO(lab3): ask the judge for a verdict, then delete the `raise` line below. `prompt` above
+    # TODO(unit3): ask the judge for a verdict, then delete the `raise` line below. `prompt` above
     #   is the finished rubric.
     #   1. Send it as one user message to model or SETTINGS.judge_model, with
     #      response_format={"type": "json_object"} so the reply is JSON.
     #   2. Parse the reply with json.loads. If it isn't valid JSON, use {} instead.
     #   3. Return the four keys above. Default anything missing to a fail: pass False,
     #      facts_covered 0, no violations, and a reason that says the verdict was unreadable.
-    raise NotImplementedError("Lab 3: write judge_reply (labs/03-evals/README.md)")
+    raise NotImplementedError("Unit 3: write judge_reply (units/03-evals.md)")
 
 
 def make_judge(client):

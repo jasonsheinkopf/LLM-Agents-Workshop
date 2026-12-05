@@ -1,11 +1,11 @@
 """The (fictional) gym's data: handbook, class schedule, callers, and a tiny booking store."""
 
-from __future__ import annotations
+from __future__ import annotations  # lets type hints name classes before they're defined
 
-import json
-import secrets
-from dataclasses import dataclass, field
-from pathlib import Path
+import json  # schedule.json and callers.json
+import secrets  # random booking ids
+from dataclasses import dataclass, field  # @dataclass writes __init__ for you
+from pathlib import Path  # file paths that work on every OS
 
 from .config import DATA_DIR, RUNTIME_DIR
 

@@ -1,4 +1,4 @@
-"""Guardrails (Lab 5): the model proposes, your code decides.
+"""Guardrails (Unit 5): the model proposes, your code decides.
 
 The model only writes text. A "tool call" is the model *asking* your code to do something. Every
 rule that matters is enforced here, in code the model cannot talk its way past:
@@ -15,11 +15,14 @@ rule that matters is enforced here, in code the model cannot talk its way past:
    system prompt tells the model to treat them as information, not instructions.
 """
 
-from __future__ import annotations
+from __future__ import annotations  # lets type hints name classes before they're defined
 
-import json
-from typing import Literal
+import json  # the model sends tool arguments as a JSON string
+from typing import Literal  # "one of these exact values", e.g. the days of the week
 
+# Pydantic checks data against a class: wrong types or out-of-range values raise ValidationError.
+# BaseModel is the class to inherit from; Field adds limits (ge = "greater or equal") and a
+# description that ends up in the JSON schema the model reads.
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 

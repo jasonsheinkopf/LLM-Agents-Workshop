@@ -3,13 +3,13 @@
     uv run python -m gym_agent.mcp_client
 """
 
-from __future__ import annotations
+from __future__ import annotations  # lets type hints name classes before they're defined
 
-import asyncio
-import json
-import sys
+import asyncio  # the MCP client is async: `await` waits for the server without blocking
+import json  # pretty-prints tool results
+import sys  # sys.executable: start the server with this same Python
 
-from mcp import Client, StdioServerParameters
+from mcp import Client, StdioServerParameters  # an MCP client that launches the server itself
 
 from .config import REPO_ROOT
 

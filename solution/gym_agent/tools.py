@@ -1,4 +1,4 @@
-"""Tools (Lab 5): what the agent can *do*.
+"""Tools (Unit 5): what the agent can *do*.
 
 A tool is three things the model reads (a name, a description and a JSON schema for its
 arguments) plus a plain Python function that your code runs. The description is a prompt, so
@@ -8,14 +8,14 @@ The schemas below are generated from the Pydantic models in guardrails.py, so th
 model sees and the validation your code runs can never drift apart.
 """
 
-from __future__ import annotations
+from __future__ import annotations  # lets type hints name classes before they're defined
 
-import secrets
-from collections.abc import Callable
-from dataclasses import dataclass, field
-from typing import Any
+import secrets  # unguessable random codes, for booking confirmations
+from collections.abc import Callable  # the type of "a function": used in IMPLEMENTATIONS below
+from dataclasses import dataclass, field  # @dataclass writes __init__ for you
+from typing import Any  # "any type"
 
-from langfuse import get_client
+from langfuse import get_client  # Unit 2: traces each tool call as a `tool` observation
 
 from .guardrails import (
     ARG_MODELS,
@@ -28,7 +28,7 @@ from .guardrails import (
     TransferToStaffArgs,
     validate_call,
 )
-from .gym import BookingStore, load_callers, load_classes
+from .gym import BookingStore, load_callers, load_classes  # the fictional gym's data
 
 DESCRIPTIONS = {
     "check_schedule": (

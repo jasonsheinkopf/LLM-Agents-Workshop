@@ -1,4 +1,4 @@
-"""System prompts, versioned in Langfuse (Lab 3).
+"""System prompts, versioned in Langfuse (Unit 3).
 
 The prompt text lives in Langfuse, not in your code. The agent fetches whichever version carries a
 label (by default `production`), so you can roll a prompt forward or back without a deploy. The
@@ -9,23 +9,28 @@ files in `prompts/` are the starting versions, and the offline fallback if Langf
     uv run python -m gym_agent.prompts promote 3          # move `production` to version 3
 """
 
-from __future__ import annotations
+from __future__ import annotations  # lets type hints name classes before they're defined
 
-import argparse
-from dataclasses import dataclass
-from pathlib import Path
-from typing import Any
+import argparse  # the `push` and `promote` commands at the bottom of this file
+from dataclasses import dataclass  # @dataclass writes __init__ for you
+from pathlib import Path  # file paths that work on every OS
+from typing import Any  # "any type": Langfuse's prompt object
 
-from .config import PROMPTS_DIR, SETTINGS, langfuse_enabled
+from .config import PROMPTS_DIR, SETTINGS, langfuse_enabled  # .config = gym_agent/config.py
 
+# The instructions live in a Markdown file, not in Python, so you can read and change them without
+# touching code, and so Unit 3 can version them in Langfuse. agent.py puts this text first in
+# every request, as the system message, followed by that turn's context (who is calling, ...).
 DEFAULT_PROMPT_FILE = PROMPTS_DIR / "system_v3.md"
 
 
 @dataclass
 class SystemPrompt:
-    text: str
-    version: str  # "langfuse:v3", or "file:system_v2.md"
-    langfuse_prompt: Any = None  # pass to the model call so the trace links to the prompt version
+    """The agent's instructions, and where they came from."""
+
+    text: str  # the instructions themselves
+    version: str  # "langfuse:v3", or "file:system_v2.md": shown in the chat banner and on traces
+    langfuse_prompt: Any = None  # Unit 3: pass to the model call so the trace links to the prompt version
 
 
 def load_system_prompt(label: str | None = None, prompt_file: Path | None = None) -> SystemPrompt:
@@ -34,21 +39,22 @@ def load_system_prompt(label: str | None = None, prompt_file: Path | None = None
     `label` defaults to `production`. A `prompt_file`, or no Langfuse keys, means the file is used.
     The returned `version` shows in the chat banner and on every trace.
     """
-    if prompt_file is not None or not langfuse_enabled():
+    if prompt_file is not None or not langfuse_enabled():  # Units 1 and 2 always take this branch
         path = Path(prompt_file or DEFAULT_PROMPT_FILE)
         return SystemPrompt(text=path.read_text().strip(), version=f"file:{path.name}")
 
-    # TODO(lab3): fetch the prompt from Langfuse. Replace the two placeholder lines at the end of
+    # TODO(unit3): fetch the prompt from Langfuse. Replace the two placeholder lines at the end of
     #   this function, which still read the file. Keep the `if` above.
     #   1. Call get_prompt on Langfuse's client (from langfuse import get_client) for
     #      SETTINGS.prompt_name, with label=label or SETTINGS.prompt_label, the default file's text
     #      as fallback= (so the phone keeps working if Langfuse is down) and cache_ttl_seconds=60.
     #   2. version is "fallback" if prompt.is_fallback, else f"langfuse:v{prompt.version}".
     #   3. Return SystemPrompt(text=prompt.compile(), version=version, langfuse_prompt=prompt).
-    path = DEFAULT_PROMPT_FILE  # placeholder until Lab 3
+    path = DEFAULT_PROMPT_FILE  # placeholder until Unit 3
     return SystemPrompt(text=path.read_text().strip(), version=f"file:{path.name}")
 
 
+# ----------------------------------------------------------------- Unit 3 commands (skip until then)
 def _push(path: str, label: str | None, message: str | None) -> None:
     from langfuse import get_client
 

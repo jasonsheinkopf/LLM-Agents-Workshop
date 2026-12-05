@@ -44,7 +44,7 @@ def main() -> None:
     if not args.no_memory:
         from ..memory import Handbook, PineconeStore
 
-        store = PineconeStore.try_connect()  # None until you've run Lab 4's ingest
+        store = PineconeStore.try_connect()  # None until you've run Unit 4's ingest
         handbook = Handbook(client, store) if store else None
     prompt = load_system_prompt(label=args.label, prompt_file=args.prompt_file)
     factory = make_agent_factory(prompt=prompt, client=client, handbook=handbook,

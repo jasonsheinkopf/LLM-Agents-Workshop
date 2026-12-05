@@ -1,4 +1,4 @@
-"""The same tools, served over MCP (Lab 6).
+"""The same tools, served over MCP (Unit 6).
 
 MCP (Model Context Protocol) is a standard plug between agents and tools. Write the server once,
 and any MCP client can use it: Claude Desktop, Claude Code, Cursor, the MCP Inspector, or your own
@@ -12,12 +12,12 @@ Least privilege still applies: the caller identity is fixed when the server star
 (`RIDGELINE_CALLER_ID`, default `dana`). A client can't pass someone else's id.
 """
 
-from __future__ import annotations
+from __future__ import annotations  # lets type hints name classes before they're defined
 
-import os
-import sys
+import os  # reads RIDGELINE_CALLER_ID
+import sys  # the --http switch
 
-from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver import MCPServer  # the MCP Python SDK (2.x) server class
 
 from .config import has
 from .guardrails import Day

@@ -1,23 +1,28 @@
 """Settings and paths. Everything configurable lives in your `.env` file (copy `.env.example`)."""
 
-from __future__ import annotations
+from __future__ import annotations  # lets type hints name classes before they're defined
 
-import os
-import sys
-from dataclasses import dataclass
-from pathlib import Path
+import os  # reads environment variables (os.getenv)
+import sys  # sys.exit, for a friendly error when a key is missing
+from dataclasses import dataclass  # @dataclass writes __init__ for you
+from pathlib import Path  # file paths that work on every OS
 
-from dotenv import load_dotenv
+from dotenv import load_dotenv  # the python-dotenv package: copies .env into the environment
 
-# <repo>/solution/gym_agent/config.py -> parents[2] is the repo root (the same for workshop/).
+# __file__ is this file. <repo>/workshop/gym_agent/config.py -> parents[2] is the repo root (the
+# same for solution/). Every path below is built from it, so commands work from any folder.
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = REPO_ROOT / "data"
-PROMPTS_DIR = REPO_ROOT / "prompts"
+DATA_DIR = REPO_ROOT / "data"  # the fictional gym: handbook, schedule, callers, eval cases
+PROMPTS_DIR = REPO_ROOT / "prompts"  # system prompt versions (system_v1.md ... v3)
 RUNTIME_DIR = REPO_ROOT / ".runtime"  # git-ignored: bookings made while you test
 
+# Runs once, the first time any module imports config: puts the keys from .env into os.environ,
+# where the OpenAI, Langfuse and Pinecone libraries look for them. Variables already set win.
 load_dotenv(REPO_ROOT / ".env")
 
 
+# frozen=True: settings can't be changed by accident while the app runs. Each value comes from
+# .env if you set it there, otherwise from the default after the comma.
 @dataclass(frozen=True)
 class Settings:
     model: str = os.getenv("AGENT_MODEL", "gpt-5-mini")
@@ -33,7 +38,7 @@ class Settings:
     max_steps: int = int(os.getenv("AGENT_MAX_STEPS", "6"))
 
 
-SETTINGS = Settings()
+SETTINGS = Settings()  # the one shared copy; other modules import SETTINGS
 
 
 def has(*names: str) -> bool:
@@ -42,13 +47,14 @@ def has(*names: str) -> bool:
 
 
 def langfuse_enabled() -> bool:
+    """True when tracing should run: both Langfuse keys are set and it isn't switched off."""
     return has("LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY") and os.getenv(
         "LANGFUSE_TRACING_ENABLED", "true"
     ).lower() != "false"
 
 
 def _quiet_langfuse_when_unconfigured() -> None:
-    """Before Lab 2 you have no Langfuse keys. Tracing then turns itself off; hide its warnings."""
+    """Before Unit 2 you have no Langfuse keys. Tracing then turns itself off; hide its warnings."""
     if not langfuse_enabled():
         import logging
 
@@ -66,6 +72,6 @@ def require(*names: str) -> None:
     if missing:
         sys.exit(
             f"Missing {', '.join(missing)} in {REPO_ROOT / '.env'}.\n"
-            "Copy .env.example to .env and follow docs/00-setup.md to get the keys, "
+            "Copy .env.example to .env and follow units/00-setup.md to get the keys, "
             "then run:  uv run python -m gym_agent.doctor"
         )

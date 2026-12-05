@@ -1,4 +1,4 @@
-"""Long-term memory with a vector database (Lab 4).
+"""Long-term memory with a vector database (Unit 4).
 
 Two "filing cabinet drawers" in one Pinecone index, kept apart by namespace:
 
@@ -12,21 +12,21 @@ Two "filing cabinet drawers" in one Pinecone index, kept apart by namespace:
     uv run python -m gym_agent.memory forget dana                 # delete Dana's memories
 """
 
-from __future__ import annotations
+from __future__ import annotations  # lets type hints name classes before they're defined
 
-import argparse
-import json
-import math
-import re
-import time
-import uuid
-from dataclasses import dataclass
-from typing import Any, Protocol
+import argparse  # the ingest / search / recall / forget commands at the bottom
+import json  # reads the model's list of facts
+import math  # cosine similarity in the in-memory store the tests use
+import re  # regular expressions: split the handbook on "## " headings
+import time  # waits while a new Pinecone index starts up
+import uuid  # random ids for caller memories
+from dataclasses import dataclass  # @dataclass writes __init__ for you
+from typing import Any, Protocol  # Protocol: "any class with these methods" (both stores fit)
 
-from langfuse import observe
+from langfuse import observe  # Unit 2: @observe(as_type="retriever") traces each search
 
-from .config import SETTINGS, require
-from .gym import load_handbook
+from .config import SETTINGS, require  # .config = gym_agent/config.py
+from .gym import load_handbook  # reads data/handbook.md
 
 HANDBOOK_NS = "handbook"
 MEMORY_NS = "memories"
@@ -46,22 +46,22 @@ def chunk_markdown(markdown: str) -> list[Chunk]:
     Sections are short and self-contained, so a heading is a natural chunk boundary. Each chunk
     keeps its heading in the text, which helps both the embedding and the model's citation.
     """
-    # TODO(lab4): return one Chunk per section, then delete the `raise` line below.
+    # TODO(unit4): return one Chunk per section, then delete the `raise` line below.
     #   Split on lines that start with "## ": re.split(r"^## ", markdown, flags=re.M)[1:].
     #   For each block: the heading is its first line; the body is the rest, with runs of
     #   whitespace collapsed to single spaces. Skip a section with an empty body.
     #   id = "handbook-" + a slug of the heading (e.g. "handbook-day-passes-and-prices"),
     #   section = the heading, text = f"{heading}: {body}".
-    raise NotImplementedError("Lab 4: write chunk_markdown (labs/04-memory/README.md)")
+    raise NotImplementedError("Unit 4: write chunk_markdown (units/04-memory.md)")
 
 
 # --------------------------------------------------------------------------- embeddings
 def embed(client, texts: list[str]) -> list[list[float]]:
     """Turn texts into vectors, one per text, in the same order. Similar meanings land close together."""
-    # TODO(lab4): make one request for all the texts, then delete the `raise` line below.
+    # TODO(unit4): make one request for all the texts, then delete the `raise` line below.
     #   Call client.embeddings.create(model=SETTINGS.embedding_model, input=texts), and return
     #   the .embedding of each item in the response's .data.
-    raise NotImplementedError("Lab 4: write embed (labs/04-memory/README.md)")
+    raise NotImplementedError("Unit 4: write embed (units/04-memory.md)")
 
 
 # --------------------------------------------------------------------------- vector stores
@@ -171,22 +171,22 @@ class Handbook:
 
     def ingest(self) -> int:
         """Chunk -> embed -> store (vector + text + metadata). Safe to re-run: ids are stable."""
-        # TODO(lab4): chunk, embed and store the handbook, then delete the `raise` line below.
+        # TODO(unit4): chunk, embed and store the handbook, then delete the `raise` line below.
         #   1. chunk_markdown(load_handbook()).
         #   2. embed every chunk's text in one call.
         #   3. self.store.upsert([...], namespace=HANDBOOK_NS), with one record per chunk:
         #      {"id": chunk.id, "values": vector, "metadata": {"section": ..., "text": ...}}.
         #   Return the number of chunks.
-        raise NotImplementedError("Lab 4: write Handbook.ingest (labs/04-memory/README.md)")
+        raise NotImplementedError("Unit 4: write Handbook.ingest (units/04-memory.md)")
 
     @observe(name="search_handbook", as_type="retriever")
     def search(self, query: str, k: int = 3) -> list[dict]:
         """Return the k handbook sections nearest to `query`, best first."""
-        # TODO(lab4): embed the query, look it up, then delete the `raise` line below.
+        # TODO(unit4): embed the query, look it up, then delete the `raise` line below.
         #   Query with self.store.query(vector, top_k=k, namespace=HANDBOOK_NS). Each hit has an
         #   "id", a "score" and the "metadata" you stored in ingest. Return one dict per hit:
         #   {"section": ..., "text": ..., "score": <the score rounded to 3 places>}.
-        raise NotImplementedError("Lab 4: write Handbook.search (labs/04-memory/README.md)")
+        raise NotImplementedError("Unit 4: write Handbook.search (units/04-memory.md)")
 
 
 # --------------------------------------------------------------------------- the caller drawer
@@ -223,11 +223,11 @@ class CallerMemory:
     @observe(name="recall_caller_memories", as_type="retriever")
     def recall(self, caller_id: str, query: str, k: int = 5) -> list[str]:
         """Return up to k of this caller's memories that best match `query`, as plain text."""
-        # TODO(lab4): write this like Handbook.search, then delete the `raise` line below.
+        # TODO(unit4): write this like Handbook.search, then delete the `raise` line below.
         #   Two differences: query namespace MEMORY_NS, and pass the metadata filter
         #   {"caller_id": {"$eq": caller_id}}. That filter is the privacy boundary: without it, one
         #   caller's memories could turn up in another caller's call. Return just the texts.
-        raise NotImplementedError("Lab 4: write CallerMemory.recall (labs/04-memory/README.md)")
+        raise NotImplementedError("Unit 4: write CallerMemory.recall (units/04-memory.md)")
 
     def forget(self, caller_id: str) -> None:
         # Memory ids all start with "mem-<caller_id>-" (see remember), so delete by that prefix.

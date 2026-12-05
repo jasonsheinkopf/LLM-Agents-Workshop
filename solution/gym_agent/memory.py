@@ -1,4 +1,4 @@
-"""Long-term memory with a vector database (Lab 4).
+"""Long-term memory with a vector database (Unit 4).
 
 Two "filing cabinet drawers" in one Pinecone index, kept apart by namespace:
 
@@ -12,21 +12,21 @@ Two "filing cabinet drawers" in one Pinecone index, kept apart by namespace:
     uv run python -m gym_agent.memory forget dana                 # delete Dana's memories
 """
 
-from __future__ import annotations
+from __future__ import annotations  # lets type hints name classes before they're defined
 
-import argparse
-import json
-import math
-import re
-import time
-import uuid
-from dataclasses import dataclass
-from typing import Any, Protocol
+import argparse  # the ingest / search / recall / forget commands at the bottom
+import json  # reads the model's list of facts
+import math  # cosine similarity in the in-memory store the tests use
+import re  # regular expressions: split the handbook on "## " headings
+import time  # waits while a new Pinecone index starts up
+import uuid  # random ids for caller memories
+from dataclasses import dataclass  # @dataclass writes __init__ for you
+from typing import Any, Protocol  # Protocol: "any class with these methods" (both stores fit)
 
-from langfuse import observe
+from langfuse import observe  # Unit 2: @observe(as_type="retriever") traces each search
 
-from .config import SETTINGS, require
-from .gym import load_handbook
+from .config import SETTINGS, require  # .config = gym_agent/config.py
+from .gym import load_handbook  # reads data/handbook.md
 
 HANDBOOK_NS = "handbook"
 MEMORY_NS = "memories"
