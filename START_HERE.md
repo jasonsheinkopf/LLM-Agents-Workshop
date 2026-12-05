@@ -1,68 +1,105 @@
-# Start here — your guided AI agents workshop
+# Start here: your workshop dashboard
 
-**Want to learn by doing? This is the course's front door.** Clone the repository, read one short concept lesson, build its corresponding lab, check your work, and follow the **Next** link. Repeat until you have a tested agent and a plan to apply it at work.
+**This page is the one place to start, find your way, and see your progress.** It's the same path
+whether you're learning on your own or in an instructor-led room. You'll build a phone agent for a
+fictional climbing gym, Ridgeline, one unit at a time: it answers from the gym's handbook, books
+classes only after the caller confirms, and is traced and tested at every step.
 
-You **do not need the planned video series**: the written lessons adapt its teaching content and the existing labs contain runnable exercises, examples, tests, and debriefs.
+**Prerequisites:** you can read and edit basic Python (variables, functions, loops, simple classes),
+use a terminal, and have git installed. This is not a no-code workshop. Everything else
+(the OpenAI API, Langfuse, Pinecone, MCP) is taught as you go.
+**Time:** about 6 to 8 hours of hands-on learning, plus setup. Optional ceiling tasks take longer.
 
-**Prerequisites:** You can read and edit Python, use a terminal, and have seen an LLM API call. This is not a no-code workshop. **Time:** roughly 5–7 hours of hands-on learning, depending on experience, plus setup. Optional challenges take longer.
+## Your progress
 
-## Step 1 — Clone the repo onto your computer
+<!-- progress:start -->
+`░░░░░░░░░░` **0 of 8 units done** · last checked: never (run `uv run python scripts/progress.py`)
 
-You'll change files in `workshop/` as you learn, so **clone the project rather than just reading it on GitHub**:
+**Resume here → [Unit 00: Setup](units/00-setup.md)**
+
+| Done | Unit | Page | Your code (checked by tests) | Debrief and reflection (you mark it) |
+|---|---|---|---|---|
+| ☐ | **00** | [Setup](units/00-setup.md) | ☐ not checked yet | — |
+| ☐ | **01** | [Your first agent](units/01-first-agent.md) | ☐ not run yet | ☐ `progress.py done 1` |
+| ☐ | **02** | [Traces](units/02-traces.md) | ☐ not run yet | ☐ `progress.py done 2` |
+| ☐ | **03** | [Evals](units/03-evals.md) | ☐ not run yet | ☐ `progress.py done 3` |
+| ☐ | **04** | [Memory](units/04-memory.md) | ☐ not run yet | ☐ `progress.py done 4` |
+| ☐ | **05** | [Tools and the red-team round](units/05-tools.md) | ☐ not run yet | ☐ `progress.py done 5` |
+| ☐ | **06** | [MCP](units/06-mcp.md) | ☐ not run yet | ☐ `progress.py done 6` |
+| ☐ | **07** | [Make it yours](units/07-make-it-yours.md) | — no code to test | ☐ `progress.py done 7` |
+<!-- progress:end -->
+
+The table above updates itself on your computer. It's how you'll know where you are, and where to
+pick up again.
+
+### How progress is tracked
+
+- **Your code** is checked by each unit's offline tests, run against **your** code in `workshop/`.
+  Running them the way each unit tells you (`uv run pytest tests/test_unit01_agent.py`) updates the
+  table. So does `uv run python scripts/progress.py`, which checks every unit at once. A few tests
+  check code that's written for you and pass before you start; they don't count toward your
+  progress. Neither does the reference solution (`--impl solution`).
+- **Setup** (Unit 00) is ticked when the doctor has passed its OpenAI check and the starter code
+  imports.
+- **Debriefs and reflection** can't be tested, so you mark them yourself:
+  `uv run python scripts/progress.py done 3`. Unit 07 has no tests: marking it is how you finish.
+- **A unit is done** when its code passes and its debrief is marked. If code that passed starts
+  failing (say, while you work on a later unit), the table shows ⚠️ *was passing, now failing*.
+- **It stays on your computer.** The record is in `.runtime/progress.json`, which Git ignores, and
+  this table is the only tracked file it changes. Nothing is uploaded, and no key is read.
+  If `git pull` ever complains about this file, run `git checkout START_HERE.md`, pull, then run
+  `uv run python scripts/progress.py` to redraw it.
+
+## How every unit works
+
+1. **Open the unit page** from the table. Each one has learning objectives (🎯), a time estimate,
+   checkpoints, a concept overview, a map of the whole system showing where this unit fits, and
+   links straight to the code you'll change.
+2. **Build it** in your clone, in the files the page links to. Each task is marked `TODO(unitN)` in
+   the code.
+3. **Test it**: run the unit's offline tests. Green means your code works, and the table updates.
+4. **Run it for real** against the live services, and look for the failure the unit is built around.
+5. **Debrief**: answer the questions, add your row to the workflow canvas, then mark it done.
+6. **Next**: every page ends with a link to the next unit and back here.
+
+## Get the code
+
+You change files as you learn, so **clone the project rather than reading it on GitHub**:
 
 ```bash
 git clone https://github.com/jasonsheinkopf/LLM-Agents-Workshop.git
 cd LLM-Agents-Workshop
 ```
 
-Where things live:
+Then follow [Unit 00: Setup](units/00-setup.md). It explains the two folders you'll run commands from
+(the repository root and `workshop/`), and how to check that everything works.
 
-| Folder | Your job |
+| Folder | What's in it |
 |---|---|
-| `lessons/` | **Read first**: explanation, diagrams, examples, and questions (no video required) |
-| `labs/` and `workshop/` | **Build next**: follow the numbered lab instructions and edit `TODO(labN)` functions |
-| `tests/` | Check completion without live API costs |
-| `solution/` | Look up a finished reference implementation **when stuck**, not before trying |
+| `units/` | **The course**: one page per unit, in order |
+| `workshop/gym_agent/` | **Your code**: the starter code you complete, unit by unit |
+| `tests/` | Offline checks for each unit: no API keys, no cost |
+| `solution/gym_agent/` | A finished reference implementation, for when you're stuck (not before trying) |
+| `prompts/`, `data/` | The agent's instructions, and the fictional gym's handbook, schedule and test cases |
+| `handouts/` | The [workflow canvas](handouts/workflow-canvas.md) you fill in as you go, and the exit ticket |
 
-This is a fictional gym with a simulated telephone conversation in terminal chat. A booking writes a local file; text messages are simulated. The hands-on exercises use real OpenAI, Langfuse and Pinecone APIs when configured.
-
-## Step 2 — Check off your progress
-
-Your clone already includes [PROGRESS.md](PROGRESS.md). Open **that file directly** in any text editor. As you finish each lesson and lab, change `- [ ]` to `- [x]` and save. **That's all.** No copying, account, app, or progress service is required.
-
-Because `PROGRESS.md` is tracked like any other file, Git will show your edits as a local modification. They stay on your computer unless **you decide** to commit and push them; no progress is transmitted automatically.
-
-## Step 3 — Set up once
-
-Follow [Lab 0: Setup](docs/00-setup.md). Install dependencies, configure the keys you need, and run the doctor. Lab 1 only needs OpenAI; later labs introduce Langfuse and Pinecone.
-
-**Checkpoint:** the connection tests you configured report PASS. Never commit your `.env` file or real credentials.
-
-## Step 4 — Follow the course in this order
-
-Every module works the same way: **read the lesson → do the lab in your clone → run the checkpoint → answer the debrief → click Next**.
-
-| # | Read the concept | Build and test it |
-|---|---|---|
-| 1 | [What makes an agent?](lessons/01-first-agent/README.md) | [Lab 1 — First agent](labs/01-first-agent/README.md) |
-| 2 | [Traces: see what happened](lessons/02-traces/README.md) | [Lab 2 — Traces](labs/02-traces/README.md) |
-| 3 | [Evals: measure a change](lessons/03-evals/README.md) | [Lab 3 — Evals](labs/03-evals/README.md) |
-| 4 | [Memory, embeddings and RAG](lessons/04-memory/README.md) | [Lab 4 — Memory](labs/04-memory/README.md) |
-| 5 | [Tool calling, loops and guardrails](lessons/05-tools/README.md) | [Lab 5 — Tools and red-team](labs/05-tools/README.md) |
-| 6 | [MCP: share your guarded tools](lessons/06-mcp/README.md) | [Lab 6 — MCP](labs/06-mcp/README.md) |
-| 7 | [Transfer it to your own work](lessons/07-transfer/README.md) | [Lab 7 — Make it yours](labs/07-ship-it/README.md) |
-
-**Your next click:** [Lab 0 — Setup](docs/00-setup.md). At the end of Lab 0, continue to Lesson 1.
+The gym and its callers are fictional. The "phone" is a chat in your terminal; bookings are saved
+to a local file and text messages are simulated. The exercises use the real OpenAI, Langfuse and
+Pinecone APIs once you've configured them.
 
 ## What if I get stuck?
 
-Try the lab's **Stuck?** section, [troubleshooting guide](docs/TROUBLESHOOTING.md), and offline tests. Compare the relevant `workshop/` function with `solution/`. For time-sensitive workshops, each lab gives a `scripts/catch_up.py` checkpoint that saves your current work and lets you rejoin the next block.
+Try the unit's **Stuck?** section, the [troubleshooting guide](docs/TROUBLESHOOTING.md), the
+[FAQ](docs/FAQ.md) and the [glossary](docs/GLOSSARY.md). Compare your function with the same one in
+`solution/`. If you're short on time, `uv run python scripts/catch_up.py N` puts working code for
+every unit before N into `workshop/`, so you can start Unit N with the room. Your own files are
+backed up first.
 
-**Don't skip the debrief.** Passing tests demonstrates that code works; explaining a failure and adapting to a changed requirement helps establish that you understand it.
+**Don't skip the debrief.** Passing tests shows that code works; explaining a failure and adapting
+to a changed requirement shows that you understand it.
 
 ## Other routes
 
-- **I'm teaching a class:** [Facilitator guide](docs/FACILITATOR.md)
-- **I want to understand the instructional design:** [Design rationale](docs/DESIGN.md)
-
-The six video companions are planned but not yet published. **The written lessons and labs are the complete path today.**
+- **Teaching this workshop?** The [facilitator guide](docs/FACILITATOR.md) has the run of show for a
+  room. Learners in the room follow the same units, from this page.
+- **Curious about the design?** [Design rationale](docs/DESIGN.md) · [Architecture](docs/ARCHITECTURE.md)

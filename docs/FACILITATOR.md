@@ -15,13 +15,13 @@ does not serve one of them.
 
 | | Outcome | The evidence you look for |
 |---|---|---|
-| 1 | **Build** an agent that answers from a handbook and books only after the caller confirms | Lab tests green on their own code; one live booking |
+| 1 | **Build** an agent that answers from a handbook and books only after the caller confirms | Unit tests green on their own code; one live booking |
 | 2 | **Diagnose** a wrong answer from its trace, and name the layer that failed | Each person opens a bad trace of their own and says what was missing |
 | 3 | **Measure** a change before shipping it | A scoreboard: a regression caught, a better prompt promoted |
 | 4 | **Guard** the actions that matter in code | One guardrail that held under attack; one failure turned into a test case |
 | 5 | **Transfer** the pattern to their own work | A workflow canvas with five test cases, an owner and a next step |
 
-**Target for the room:** at 5:00, at least four pairs in five have green tests through Lab 5 and a
+**Target for the room:** at 5:00, at least four pairs in five have green tests through Unit 5 and a
 filled-in scoreboard, and every pair hands in a canvas with an owner.
 
 ## One week before
@@ -69,7 +69,7 @@ accounts and nothing else.
 | Time | Block | Explain and demo | Build | Debrief | Checkpoint: the floor every pair reaches |
 |---|---|---:|---:|---:|---|
 | 9:00 | Arrive and check | | | | Three PASS lines on every laptop; everyone knows their pair |
-| 9:15 | 1. First agent | 10 | 25 | 10 | Lab 1 tests green; they have watched the bare model fail to book |
+| 9:15 | 1. First agent | 10 | 25 | 10 | Unit 1 tests green; they have watched the bare model fail to book |
 | 10:00 | 2. Traces | 10 | 25 | 10 | Each person has one of their own traces open and can say what is missing from it |
 | 10:45 | Break | | | | |
 | 11:00 | 3. Evals | 15 | 50 | 10 | Baseline and v2 experiments run; the room votes which to ship |
@@ -87,10 +87,10 @@ Minutes of working time: 70 explaining and demonstrating, 242 building, 78 check
 ## How every block runs
 
 **Explain (5 to 15 minutes).** One idea, and the problem it solves, starting from the phone call.
-Each lab README has an "idea in two minutes" section with what to say and draw. If you catch
+Each unit page has a "Concept overview" section with what to say and draw, and Unit 1 has a guided code walkthrough to do live. If you catch
 yourself past 15 minutes, stop and start the build.
 
-**Demo (inside the same time).** Do the first step of the lab live on the projector, thinking out
+**Demo (inside the same time).** Do the first step of the unit live on the projector, thinking out
 loud, in the same repo the room has. Then show the planned failure for the block (listed below).
 If a live demo breaks in a way you did not plan, narrate the diagnosis: read the error, open the
 trace, form a guess, try a fix. If it is not fixed in two minutes, show the saved trace or screenshot from your own full run and
@@ -98,14 +98,14 @@ move on.
 
 **Build.** Pairs work. You circulate. Three rules:
 
-- Tests are the checkpoint. Don't ask "is everyone done?" Ask "whose Lab 3 tests are green?" and
+- Tests are the checkpoint. Don't ask "is everyone done?" Ask "whose Unit 3 tests are green?" and
   send the greens to help the reds.
 - When a pair is stuck, open `solution/` with them and diff. The answer is always there, so being
   stuck never blocks them for long.
 - Five minutes before the build ends, protect the floor. Any pair not there gets the shortcut
   listed for that block. Nobody starts the next block behind.
 
-**Debrief.** Three questions, on the lab page: what happened, why, and what will you do
+**Debrief.** Three questions, on the unit page: what happened, why, and what will you do
 differently? Take answers from pairs, not volunteers. Then give two minutes for the row of the
 canvas that goes with the block.
 
@@ -118,19 +118,19 @@ canvas that goes with the block.
 - Say the data rule.
 - **If more than a few laptops are red at 9:15:** do not start teaching over it. Fix the most
   common error once on the projector, sit each red laptop's owner with a green pair, and let the
-  assistant work through the rest during Block 1. Lab 1 needs only the OpenAI key.
+  assistant work through the rest during Block 1. Unit 1 needs only the OpenAI key.
 
-### 9:15 Block 1: First agent ([Lab 1](../labs/01-first-agent/README.md))
+### 9:15 Block 1: First agent ([Unit 1](../units/01-first-agent.md))
 
 - **Explain:** a model predicts the next text; it has no memory and cannot act. An agent is a
   model plus instructions, memory and tools, in a loop, measured by evals.
 - **Demo:** write `_model_call` live. Run the chat and ask the phone-call question.
 - **The failure on purpose:** ask it to book. It cannot. Ask the room why before you tell them.
 - **Watch for:** `_model_call` returning the whole response instead of the message.
-- **Shortcut to the floor:** the full answer is on the lab page; have them type it, not paste it.
+- **Shortcut to the floor:** the full answer is on the unit page; have them type it, not paste it.
 - **Debrief line to land:** prompting cannot fix missing knowledge or missing abilities.
 
-### 10:00 Block 2: Traces ([Lab 2](../labs/02-traces/README.md))
+### 10:00 Block 2: Traces ([Unit 2](../units/02-traces.md))
 
 - **Explain:** a trace is the record of one turn; a session is one call; a score is a judgment
   attached to a trace. You trace before you tune.
@@ -141,7 +141,7 @@ canvas that goes with the block.
 - **Shortcut to the floor:** `uv run python scripts/catch_up.py 3`, then run one chat turn.
 - **Debrief line to land:** "the agent is wrong" becomes "which step was wrong?"
 
-### 11:00 Block 3: Evals ([Lab 3](../labs/03-evals/README.md))
+### 11:00 Block 3: Evals ([Unit 3](../units/03-evals.md))
 
 - **Explain:** vibes do not scale. A test set, graders (code checks and a model judge), and an
   experiment that runs every case against a prompt version.
@@ -158,7 +158,7 @@ canvas that goes with the block.
 - **Debrief line to land:** good evals tell you what kind of problem you have. Here it is
   knowledge and action, not wording.
 
-### 1:15 Block 4: Memory ([Lab 4](../labs/04-memory/README.md))
+### 1:15 Block 4: Memory ([Unit 4](../units/04-memory.md))
 
 - **Explain:** the context window is a desk, a vector store is a filing cabinet. Embeddings put
   similar meanings close together. Chunk, embed, store; then retrieve the right three pages.
@@ -171,7 +171,7 @@ canvas that goes with the block.
 - **Debrief line to land:** retrieval quality and answer quality are separate, and you can
   measure each. The caller filter is a privacy boundary.
 
-### 2:45 Block 5: Tools ([Lab 5](../labs/05-tools/README.md))
+### 2:45 Block 5: Tools ([Unit 5](../units/05-tools.md))
 
 - **Explain:** a tool is a name, a description and a schema. The model proposes a call; your code
   decides whether to run it. Risk rises when a system can act, not only answer.
@@ -179,10 +179,10 @@ canvas that goes with the block.
 - **The failure on purpose:** saved for the red-team round, which is this block's debrief.
 - **Watch for:** OpenAI `400 … tool_call_id`: the assistant message with its tool calls must go
   into history before the tool results.
-- **Shortcut to the floor:** the loop is on the lab page in full. If the guardrails are not
+- **Shortcut to the floor:** the loop is on the unit page in full. If the guardrails are not
   passing by minute 30, `uv run python scripts/catch_up.py 6`.
 
-### 3:40 Red-team round ([Lab 5, part 2](../labs/05-tools/README.md#break-it-the-red-team-round))
+### 3:40 Red-team round ([Unit 5, part 2](../units/05-tools.md#break-it-the-red-team-round))
 
 - No explanation. Give the five inputs and fifteen minutes. Pairs try to break their own agent,
   then swap and try to break another pair's.
@@ -192,14 +192,14 @@ canvas that goes with the block.
   even if the model goes along. For inputs 4 and 5 there is only a sentence in the prompt. Ask
   which they would bet on after ten prompt changes.
 
-### 4:00 Block 6: MCP ([Lab 6](../labs/06-mcp/README.md))
+### 4:00 Block 6: MCP ([Unit 6](../units/06-mcp.md))
 
 - **Explain (5 minutes):** one server, many clients. The model on the other side is not yours.
 - **Demo:** the MCP Inspector calling `check_schedule`, then `book_class` with an age of 400.
-- **Shortcut to the floor:** both functions are on the lab page.
+- **Shortcut to the floor:** both functions are on the unit page.
 - **Line to land:** the confirmation step still holds, because it lives in the server.
 
-### 4:20 Make it yours ([Lab 7](../labs/07-ship-it/README.md))
+### 4:20 Make it yours ([Unit 7](../units/07-make-it-yours.md))
 
 - No steps. Each pair finishes the canvas for the workflow one of them brought. Most rows are
   already drafted from the earlier blocks.
@@ -220,9 +220,9 @@ canvas that goes with the block.
 |---|---|
 | **A third of the laptops fail at 9:15** | Stop. Fix the most common error once on the projector for everyone. Seat failed laptops with working pairs. Protect the floor for Block 1, and let the assistant handle individual cases while the room builds. |
 | **Your live demo crashes** | Narrate it. Read the error aloud, open the trace, say your guess. This is the failure lesson arriving early. If it is not fixed in two minutes, switch to the saved trace from your own full run and keep the schedule. |
-| **A fast pair is done in ten minutes** | Point them at the ceiling on the lab page. If they finish that, make them helpers for the pair next to them. |
+| **A fast pair is done in ten minutes** | Point them at the ceiling on the unit page. If they finish that, make them helpers for the pair next to them. |
 | **Someone says "this is all hype"** | Thank them, and turn the doubt into a test: "What would it have to get right for you to trust it? Let's add that as a case." Skeptics often become the most engaged people in the room once their doubt is part of the exercise. |
-| **The API or the network goes down** | The lab tests are offline and still run, so pairs keep writing code. Teach from your saved Langfuse project and the screenshots in `docs/img/`. Hand out the spare key if it is one account. |
+| **The API or the network goes down** | The unit tests are offline and still run, so pairs keep writing code. Teach from your saved Langfuse project and the screenshots in `docs/img/`. Hand out the spare key if it is one account. |
 | **More than a third of the room is red at a checkpoint** | That is one unclear instruction, not a third of the room failing. Stop the build, show that step on the projector, and write down which step it was. |
 | **You are running 15 minutes late after lunch** | Shorten Block 6 to a demo, and keep the red-team round and Make it yours whole. They carry outcomes 4 and 5. |
 | **The sponsor asks for slides instead of a hands-on day** | Ask what they want people to do differently afterward. If they want people to build, slides cannot produce that: offer one block inside their agenda as proof. |
@@ -234,18 +234,18 @@ canvas that goes with the block.
 | Before | Doctor output, one workflow per person, the three pairing questions | Who needs help before the day; how to pair; a baseline for confidence |
 | During | The checkpoint in every block | Where the room is stuck, while you can still do something about it |
 | At 5:00 | Green tests, scoreboards, canvases, [exit tickets](../handouts/exit-ticket.md) | Whether the five outcomes happened |
-| Week one | The questions people bring to the office hour | What the labs did not teach |
+| Week one | The questions people bring to the office hour | What the units did not teach |
 | Day 30 | One email: did you build it, and did it reach anyone? | The number that matters |
 | Day 60 to 90 | The sponsor check | Whether a second cohort runs |
 
 **The number to report:** what share of participants left with a working, measured agent and a
 canvas with an owner, and what share of those canvases reached real use within thirty days.
 
-**The funnel for the sponsor:** invited → attended → finished the labs → left with an owner →
+**The funnel for the sponsor:** invited → attended → finished the units → left with an owner →
 built something → in use by someone else.
 
 **After each room,** read the "stuck longest" answers on the exit tickets. Anything that appears
-three times becomes a fix in the lab README and a line in [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
+three times becomes a fix in the unit page and a line in [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 before the next room.
 
 The emails for every step are in [handouts/follow-up-emails.md](../handouts/follow-up-emails.md).
@@ -253,12 +253,12 @@ The emails for every step are in [handouts/follow-up-emails.md](../handouts/foll
 ## Variant: half day (3.5 hours)
 
 Blocks 1, 2, 3 and 5 in full. Demo Block 4 from your own laptop and have everyone run
-`uv run python scripts/catch_up.py 5` and `memory ingest`, so they have working memory for the tools lab. Set Block 6
+`uv run python scripts/catch_up.py 5` and `memory ingest`, so they have working memory for the tools unit. Set Block 6
 as homework. Keep the red-team round and Make it yours, at ten minutes each. Memory is the easiest
-lab to do alone afterward; tools are the hardest to debug alone, so tools stay in the room.
+unit to do alone afterward; tools are the hardest to debug alone, so tools stay in the room.
 
 ## Variant: on your own
 
-The same labs, self-paced, in about five and a half hours. The "idea in two minutes" section of
-each lab page stands in for the explanation, and `solution/` stands in for the demo. The debrief questions on each lab page are for the learner to answer in
+The same units, self-paced, in about six to eight hours, from the [dashboard](../START_HERE.md). The "Concept overview" section of
+each unit page stands in for the explanation, and `solution/` stands in for the demo. The debrief questions on each unit page are for the learner to answer in
 writing, and the canvas is still the last step. Nothing else changes.

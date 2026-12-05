@@ -30,7 +30,7 @@ sequenceDiagram
 
 ## Modules
 
-| Module | Responsibility | Lab |
+| Module | Responsibility | Unit |
 |---|---|---|
 | `config.py` | Paths; settings from `.env`; `require()` for friendly missing-key errors | 0 |
 | `gym.py` | The fictional business: handbook, schedule, callers, `BookingStore` | 0 |
@@ -53,7 +53,7 @@ sequenceDiagram
   No Pinecone index → no memory. The app runs at every stage of the workshop.
 - **Experiments never touch real state.** Each eval case gets a fresh in-memory `BookingStore`, and caller memories are off.
 
-## What a trace looks like (after Lab 5)
+## What a trace looks like (after Unit 5)
 
 ```
 phone-turn                          agent       session=call-3f9c…  user=dana  tags=[ridgeline-agent]
@@ -90,26 +90,29 @@ One serverless index, `ridgeline-agent` (1536 dimensions, cosine), with two name
 ```
 LLM-Agents-Workshop/
 ├── README.md                ← the workshop on one page
+├── START_HERE.md            ← the learner dashboard: every unit in order, with local progress
+├── units/                   ← the course, one page per unit: objectives, concepts, code walkthrough, build, test, debrief
+│   ├── 00-setup.md  01-first-agent.md  02-traces.md  03-evals.md
+│   └── 04-memory.md  05-tools.md  06-mcp.md  07-make-it-yours.md
 ├── docs/
 │   ├── DESIGN.md            ← how the workshop was designed, and why
 │   ├── FACILITATOR.md       ← the run of show for the instructor, block by block
-│   ├── 00-setup.md          ← Lab 0 (pre-work): uv, the three API keys, the doctor check
 │   ├── ARCHITECTURE.md      ← this page
 │   ├── TROUBLESHOOTING.md   ← the errors people actually hit, and their fixes
 │   ├── FAQ.md               ← "what if…": Windows, pip, other models, own data, costs, concepts
 │   └── GLOSSARY.md          ← every term used in the workshop, in one sentence each
 ├── handouts/                ← pre-work email, workflow canvas, exit ticket, follow-up emails
-├── labs/                    ← one README per block: goal, checkpoint, steps, debrief
-│   ├── 01-first-agent/  02-traces/  03-evals/  04-memory/  05-tools/  06-mcp/  07-ship-it/
 ├── data/                    ← the fictional gym: handbook.md, schedule.json, callers.json
 │   └── evals/               ← agent_cases.jsonl (19 test calls), judge_calibration.jsonl (12), retrieval_cases.jsonl (15)
 ├── prompts/                 ← system_v1.md, v2, v3: the prompt versions pushed to Langfuse
 ├── workshop/gym_agent/      ← the starter code participants complete
 ├── solution/gym_agent/      ← the complete reference implementation (same files, same commands)
 ├── scripts/
-│   ├── catch_up.py          ← start any lab from working code
+│   ├── progress.py          ← checks each unit on the learner's code and redraws the dashboard
+│   ├── catch_up.py          ← start any unit from working code
+│   ├── sync_docs.py         ← maintainers: architecture maps, code line links, link check
 │   └── readme_figures.py    ← draws the README figures
-├── tests/                   ← offline tests per lab (a fake model, an in-memory vector store)
+├── tests/                   ← offline tests per unit (a fake model, an in-memory vector store)
 ├── CONTRIBUTING.md          ← for maintainers: keeping workshop/ and solution/ in sync
 ├── .env.example             ← copy to .env, add your keys
 └── pyproject.toml / uv.lock ← pinned dependencies (uv)

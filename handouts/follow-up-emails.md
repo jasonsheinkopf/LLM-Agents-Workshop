@@ -17,9 +17,9 @@ Three things:
 - **Your canvas.** A photo of your pair's workflow canvas is attached. The last row names an owner
   and a next step. That is the part that matters now.
 - **One improvement, the right way.** If you have an hour this week, do
-  [part 2 of the last lab](../labs/07-ship-it/README.md#after-the-day-one-improvement-the-right-way):
+  [the last part of Unit 7](../units/07-make-it-yours.md#after-the-day-one-improvement-the-right-way):
   pick a failing case, read its trace, fix the right layer, re-run the experiment.
-- **Office hour.** [Day, time, link.] Bring whatever you are stuck on, in the labs or in your own
+- **Office hour.** [Day, time, link.] Bring whatever you are stuck on, in the units or in your own
   workflow.
 
 [instructor]
@@ -29,8 +29,8 @@ Three things:
 **Subject:** Agents office hour, [day, time]
 
 One hour, drop in when you like. Most useful if you bring a trace of something that went wrong.
-The questions people bring to this hour are the best guide to what the labs did not teach, so I
-write them down and fix the labs.
+The questions people bring to this hour are the best guide to what the units did not teach, so I
+write them down and fix the units.
 
 ## Day 30: the one that matters
 
@@ -61,7 +61,7 @@ Here is where the cohort stands, as a funnel:
 |---|---:|
 | Invited | |
 | Attended | |
-| Finished the labs (green tests through Lab 5) | |
+| Finished the units (green tests through Unit 5) | |
 | Left with a canvas and an owner | |
 | Built something from it within 30 days | |
 | In use by someone other than the builder | |

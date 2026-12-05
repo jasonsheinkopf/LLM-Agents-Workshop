@@ -15,7 +15,7 @@ what would prove it, and only then the agenda. The agenda is the fourth decision
 | 2 | **Outcome**: what can they do afterward that you could watch them do? | The [five outcomes](#the-outcomes-and-the-evidence-for-each): build, diagnose, measure, guard, transfer. |
 | 3 | **Evidence**: what proves it? | Green tests on their own code, a scoreboard of experiments, a red-team record, and a filled-in workflow canvas. |
 | 4 | **Arc**: how does a block run? | Explain one idea, demo it with a failure, build in pairs, debrief. Six times. |
-| 5 | **Labs**: how is the help structured? | A starter repo where the boring parts are done. Floor, target and ceiling in every lab. Help that shrinks through the day. |
+| 5 | **Labs**: how is the help structured? | A starter repo where the boring parts are done. Floor, target and ceiling in every unit. Help that shrinks through the day. |
 | 6 | **Room**: what has to be true on the day? | Pre-work done, synthetic data only, pairs chosen on purpose, a backup for everything live. |
 | 7 | **Measure**: how do we know it worked? | Four moments: before, during, at the end, and thirty days later. |
 | 8 | **Follow-through**: what happens next? | Every pair leaves with an owner and a next step. An office hour in week one, one email at day thirty. |
@@ -37,7 +37,7 @@ Each outcome here follows one template: *by when, who can do what, to what stand
 
 | | By 5:00, every pair can | Shown by | Where it is built |
 |---|---|---|---|
-| 1 | **Build** an agent that answers from a handbook and books a class only after the caller confirms | Lab tests green on their own code; one live booking | Blocks 1, 4, 5 |
+| 1 | **Build** an agent that answers from a handbook and books a class only after the caller confirms | Unit tests green on their own code; one live booking | Blocks 1, 4, 5 |
 | 2 | **Diagnose** a wrong answer from its trace and name the layer that failed | Each person opens one of their own bad traces and says what was missing | Block 2, then used in every later block |
 | 3 | **Measure** a change before shipping it | Their scoreboard: a regression caught, a better prompt promoted, two re-runs that moved | Block 3, re-run in Blocks 4 and 5 |
 | 4 | **Guard** the actions that matter in code | One guardrail that held under attack, one failure turned into a test case, and the same confirmation step holding for an outside client over MCP | Block 5, the red-team round, Block 6 |
@@ -52,8 +52,8 @@ however interesting. That is why these are not in the day:
   enough to teach every idea here.
 - **An agent framework.** Participants write the loop themselves in about twenty lines. Once they
   have, any framework is easy to read. Taught the other way round, the framework hides the idea.
-- **Deployment.** It is in the [production checklist](../labs/07-ship-it/README.md#the-production-checklist)
-  as what comes next, with no lab.
+- **Deployment.** It is in the [production checklist](../units/07-make-it-yours.md#the-production-checklist)
+  as what comes next, with no unit.
 
 ## The arc of a block
 
@@ -63,7 +63,7 @@ Every block runs the same loop, six times in the day.
 |---|---|---|
 | **Explain** | 5 to 15 minutes | One new idea, and the problem it solves. Never more than one. |
 | **Demo** | inside the same 5 to 15 minutes | The instructor does the first step live, thinking out loud, and shows a failure on purpose. |
-| **Build** | 12 to 50 minutes | Pairs do the lab. The instructor circulates. |
+| **Build** | 12 to 50 minutes | Pairs do the unit. The instructor circulates. |
 | **Debrief** | 3 to 10 minutes | Three questions: what happened, why, and what will you do differently? |
 
 Three decisions sit behind that loop.
@@ -92,20 +92,20 @@ built around it:
 | 3, 4 and 5 | Pairs build | The parts that carry the lesson (graders, retriever, guardrails) are described, not given. Tests say when they work |
 | Red-team round, Make it yours | Challenge | An outcome and constraints. No steps |
 
-## How the labs keep everyone moving
+## How the units keep everyone moving
 
-Once people are building, the instructor's attention is the scarce resource. The labs are built to
+Once people are building, the instructor's attention is the scarce resource. The units are built to
 spend as little of it as possible on things that are not learning.
 
-- **A starter repo with the boring parts done.** The app runs before any lab is written. Each lab
+- **A starter repo with the boring parts done.** The app runs before any unit is written. Each unit
   asks for a few short functions: the decisions that matter, not the boilerplate.
 - **Tests are the checkpoint.** They are offline, free and instant. The instructor never asks "is
-  everyone done?" The question is "whose Lab 3 tests are green?"
-- **Floor, target, ceiling.** Every lab names the minimum every pair must reach (the floor, which
+  everyone done?" The question is "whose Unit 3 tests are green?"
+- **Floor, target, ceiling.** Every unit names the minimum every pair must reach (the floor, which
   the instructor protects), what most pairs finish (the target), and a stretch for pairs who finish
   early (the ceiling). Fast pairs stay busy and nobody is left behind.
 - **A way to catch up.** `scripts/catch_up.py N` puts a pair's code in the state it should be in
-  at the start of Lab N, after backing up what they wrote. Falling behind in one block does not
+  at the start of Unit N, after backing up what they wrote. Falling behind in one block does not
   cost them the next.
 - **Pairs chosen on purpose.** A stronger coder with someone who knows the business process, not
   strongest with strongest. Two people also halve the number of laptops that can fail.
@@ -120,7 +120,7 @@ That is the weakest of four kinds of evidence. This workshop plans for all four.
 | Level | Question | How this workshop measures it |
 |---|---|---|
 | Reaction | Did they find it useful? | The [exit ticket](../handouts/exit-ticket.md): most valuable block, where they were stuck longest |
-| Learning | Can they do it in the room? | Lab tests green, the scoreboard, the red-team record |
+| Learning | Can they do it in the room? | Unit tests green, the scoreboard, the red-team record |
 | Behavior | Did they use it afterward? | The [day-30 email](../handouts/follow-up-emails.md): did you build anything, and did it reach anyone? |
 | Results | Did the work get better? | The sponsor's own measure for the workflow each pair chose |
 
@@ -128,13 +128,13 @@ It measures at four moments: before (the pre-work answers and the doctor check),
 checkpoint in every block), at the end (the artifacts and the exit ticket), and thirty to ninety
 days later.
 
-**The targets.** At 5:00, at least four pairs in five have green tests through Lab 5 and a
+**The targets.** At 5:00, at least four pairs in five have green tests through Unit 5 and a
 filled-in scoreboard, and every pair hands in a canvas with an owner. At day thirty, the number
 that matters is how many of those canvases became something a real person used.
 
-**The measurement feeds the labs.** If a third of the room is stuck at the same checkpoint, that
+**The measurement feeds the units.** If a third of the room is stuck at the same checkpoint, that
 is one unclear instruction, not a third of the room failing. "Where were you stuck longest?" goes
-into [TROUBLESHOOTING.md](TROUBLESHOOTING.md) and the lab README is fixed before the next room.
+into [TROUBLESHOOTING.md](TROUBLESHOOTING.md) and the unit page is fixed before the next room.
 
 ## What happens after the day
 

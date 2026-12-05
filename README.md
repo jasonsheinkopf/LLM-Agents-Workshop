@@ -17,15 +17,15 @@ offline tests, an instructor's run of show and the participant handouts.
 | | |
 |---|---|
 | **For** | Engineers who can read and change Python and have called an LLM API |
-| **Format** | One day, instructor-led, working in pairs. The same labs also run self-paced |
+| **Format** | One day, instructor-led, working in pairs. The same units also run self-paced |
 | **What gets built** | A front-desk agent for a fictional climbing gym, with tracing, evals, retrieval, memory, tools and guardrails |
 | **By the end, each pair can** | [Build, diagnose, measure, guard and transfer](#what-participants-can-do-by-the-end) |
 
 ## Start here — take the workshop
 
-**Want to learn this rather than just browse the project? [Start the guided course →](START_HERE.md).** Clone the repository, read a concept lesson, complete its coding lab, run the checkpoint, and follow the next link. All **seven written lessons** are available now; the videos are optional companions still in development.
+**Want to learn this rather than just browse the project? [Open your dashboard →](START_HERE.md).** Clone the repository, then follow eight units in order, from setup to your own workflow. Each unit page explains the idea, walks you through the code, has you build and test it, and links to the next. Your progress is tracked on your own computer from the unit tests. The videos are optional companions still in development.
 
-[Start learning](START_HERE.md) · [Track your progress](PROGRESS.md) · [Teaching guide](docs/FACILITATOR.md)
+[Start learning](START_HERE.md) · [Unit 00: Setup](units/00-setup.md) · [Teaching guide](docs/FACILITATOR.md)
 
 **On this page:**
 [Why it is designed this way](#why-it-is-designed-this-way) ·
@@ -44,7 +44,7 @@ offline tests, an instructor's run of show and the participant handouts.
 ## Why it is designed this way
 
 A workshop is judged by what people can do afterward, so this one was designed from that end. The
-learner came first, then what they should be able to do, then what would prove it. The labs and
+learner came first, then what they should be able to do, then what would prove it. The units and
 the agenda came last.
 
 <picture>
@@ -86,7 +86,7 @@ It is not a Python course, and it will not work for someone who does not write c
 **Before the day**, about 25 minutes. The instructor sends [this email](handouts/pre-work-email.md)
 a week ahead.
 
-1. **Set up the laptop** with [Lab 0](docs/00-setup.md). It is ready when the doctor command
+1. **Set up the laptop** with [Unit 00](units/00-setup.md). It is ready when the doctor command
    prints three PASS lines. This is the one thing that cannot wait until the day.
 2. **Bring one workflow** from your own job: something repetitive or decision-heavy.
 3. **Answer three questions** about what you have built before, so pairs can be chosen on purpose.
@@ -98,7 +98,7 @@ block ends. The stretch is there for pairs who get to the floor early.
 
 | | Outcome | The floor: what every pair shows | The stretch |
 |---|---|---|---|
-| 1 | **Build** an agent that answers from a handbook and books a class only after the caller confirms | Lab tests pass on their own code, and one booking goes through the confirmation step | A `cancel_booking` tool with its own validation and confirmation, tests first |
+| 1 | **Build** an agent that answers from a handbook and books a class only after the caller confirms | Unit tests pass on their own code, and one booking goes through the confirmation step | A `cancel_booking` tool with its own validation and confirmation, tests first |
 | 2 | **Diagnose** a wrong answer from its trace, and name the layer that failed: prompt, knowledge, tool or model | Each person opens one of their own bad traces and says what was missing | That trace becomes a test case |
 | 3 | **Measure** a change before shipping it | Two experiments over the same 19 test calls, and a decision about which prompt ships | The judge is calibrated against human grades, and a fourth prompt beats the third |
 | 4 | **Guard** the actions that matter in code, where a caller cannot talk past them | In the red-team round: one guardrail that held, named by the file it lives in | A failure becomes a test case, the right layer is fixed, and the experiment is re-run |
@@ -156,31 +156,32 @@ later than the one where the summary was read out. More detail, and the reposito
 
 ## The day
 
-Six teaching blocks, each with a lab. Lab 0 is setup and happens before the day. Blocks 1 to 6 are
-Labs 1 to 6. The red-team round is the second half of Lab 5, and the closing block is Lab 7.
+Six teaching blocks, each with a unit. Unit 00 is setup and happens before the day. Blocks 1 to 6
+are Units 1 to 6. The red-team round is the second half of Unit 5, and the closing block is Unit 7.
+In the room, everyone follows the same unit pages as a self-paced learner.
 
 | Time | Block | Explain and demo | Build | Every pair is here before moving on |
 |---|---|---:|---:|---|
 | 9:00 | Arrive and check | | | The doctor command prints three PASS lines on every laptop |
-| 9:15 | **1. First agent** ([Lab 1](labs/01-first-agent/)) | 10 min | 25 min | Tests pass, and they have watched the bare model fail to book |
-| 10:00 | **2. Traces** ([Lab 2](labs/02-traces/)) | 10 min | 25 min | One of their own traces is open, and they can point at the missing fact |
+| 9:15 | **1. First agent** ([Unit 1](units/01-first-agent.md)) | 10 min | 25 min | Tests pass, and they have watched the bare model fail to book |
+| 10:00 | **2. Traces** ([Unit 2](units/02-traces.md)) | 10 min | 25 min | One of their own traces is open, and they can point at the missing fact |
 | 10:45 | Break | | | |
-| 11:00 | **3. Evals** ([Lab 3](labs/03-evals/)) | 15 min | 50 min | Two experiments are on screen, and the room votes which prompt ships |
+| 11:00 | **3. Evals** ([Unit 3](units/03-evals.md)) | 15 min | 50 min | Two experiments are on screen, and the room votes which prompt ships |
 | 12:15 | Lunch | | | |
-| 1:15 | **4. Memory** ([Lab 4](labs/04-memory/)) | 15 min | 50 min | The knowledge score moved in their own re-run |
+| 1:15 | **4. Memory** ([Unit 4](units/04-memory.md)) | 15 min | 50 min | The knowledge score moved in their own re-run |
 | 2:30 | Break | | | |
-| 2:45 | **5. Tools** ([Lab 5](labs/05-tools/)) | 15 min | 40 min | A booking stops for confirmation and completes on the next message |
-| 3:40 | **Red-team round** ([Lab 5, part 2](labs/05-tools/#break-it-the-red-team-round)) | | 15 min | Five hostile inputs tried, and what stopped each one written down |
-| 4:00 | **6. MCP** ([Lab 6](labs/06-mcp/)) | 5 min | 12 min | An outside client lists the tools and hits the same confirmation step |
-| 4:20 | **Make it yours** ([Lab 7](labs/07-ship-it/)) | | 25 min | A finished workflow canvas, with an owner |
+| 2:45 | **5. Tools** ([Unit 5](units/05-tools.md)) | 15 min | 40 min | A booking stops for confirmation and completes on the next message |
+| 3:40 | **Red-team round** ([Unit 5, part 2](units/05-tools.md#break-it-the-red-team-round)) | | 15 min | Five hostile inputs tried, and what stopped each one written down |
+| 4:00 | **6. MCP** ([Unit 6](units/06-mcp.md)) | 5 min | 12 min | An outside client lists the tools and hits the same confirmation step |
+| 4:20 | **Make it yours** ([Unit 7](units/07-make-it-yours.md)) | | 25 min | A finished workflow canvas, with an owner |
 | 4:45 | Demos, exit ticket, close | | | Three pairs demo. Everyone hands in an [exit ticket](handouts/exit-ticket.md) |
 
 Three mechanisms keep a mixed room together:
 
-- **Floor, target, ceiling.** Every lab names the minimum every pair must reach, what most pairs
+- **Floor, target, ceiling.** Every unit names the minimum every pair must reach, what most pairs
   finish, and a harder task for pairs who are done early. The instructor protects the floor.
 - **A way back in.** `uv run python scripts/catch_up.py 4` puts a pair's code in the state it
-  should be in at the start of Lab 4, after backing up what they wrote. Falling behind in one block
+  should be in at the start of Unit 4, after backing up what they wrote. Falling behind in one block
   does not cost them the next.
 - **Pairs chosen on purpose.** A stronger coder with someone who knows the business process, using
   the answers from the pre-work.
@@ -191,12 +192,12 @@ long, the [facilitator guide](docs/FACILITATOR.md) says what to shorten first, a
 
 ## How learning is assessed
 
-Finishing a guided lab shows that someone can follow steps. The day checks for more than that, in
+Finishing a guided unit shows that someone can follow steps. The day checks for more than that, in
 four ways.
 
 | What is checked | How | When |
 |---|---|---|
-| **Guided completion** | Offline tests for each lab. They need no keys and cost nothing, so "are you done?" has a yes-or-no answer | Every block |
+| **Guided completion** | Offline tests for each unit. They need no keys and cost nothing, so "are you done?" has a yes-or-no answer | Every block |
 | **Independent change** | The red-team round has no steps. Every pair tries five hostile inputs and says what stopped each one. Pairs who get further write a failing input into the test set, fix the layer responsible and re-run the experiment | 3:40, and each lab's ceiling |
 | **Diagnosis** | Each person explains a failure from its trace and names the layer. In the closing demos, each pair names the failing case they would fix next and where it lives | Every debrief, and the close |
 | **Transfer** | The workflow canvas and the [exit ticket](handouts/exit-ticket.md) on the day. One [email at day 30](handouts/follow-up-emails.md) asking what happened to the plan | The close, and afterward |
@@ -209,7 +210,7 @@ participant results to report.
 ## Evidence from evaluating the example agent
 
 This is the one place the repository reports measurements. They come from running the reference
-agent while building the labs, not from participants.
+agent while building the units, not from participants.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/readme/scoreboard-dark.svg">
@@ -245,7 +246,7 @@ in the top three for 15 of 15 questions, and in the top one for 13 of 15.
 **What it does not show.** Nineteen cases on one model is enough to catch a broken rule and to
 compare versions. It is not evidence that the agent is ready for real callers, and twelve
 calibration answers do not establish the judge's accuracy in general.
-[Lab 7](labs/07-ship-it/#the-production-checklist) lists what would come before production.
+[Unit 7](units/07-make-it-yours.md#the-production-checklist) lists what would come before production.
 
 **How stable it is.** The table is one recorded run. Re-running all five versions later, with the
 same cases and graders, gave 0.26, 0.37, 0.26, 0.79 and 0.84. Versions 1 and 3 came out identical.
@@ -266,7 +267,7 @@ The materials are written so that the day does not depend on one instructor's me
 | Teach it | [docs/FACILITATOR.md](docs/FACILITATOR.md): what to say and demo in each block, the failure to show on purpose, the checkpoint, the debrief questions, and what to do when a third of the laptops fail |
 | Understand the design | [docs/DESIGN.md](docs/DESIGN.md) |
 | Send and print | [handouts/](handouts/): pre-work email, workflow canvas, exit ticket, follow-up emails |
-| Do it on your own | **[Start here](START_HERE.md)**: clone the repo, follow the written lesson → lab sequence, update the [included progress checklist](PROGRESS.md). Budget about five to seven hours plus setup |
+| Do it on your own | **[Start here](START_HERE.md)**: clone the repo and follow the units in order from one dashboard, which tracks your progress from the unit tests. Budget about six to eight hours plus setup |
 | Fix a problem | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) and [docs/FAQ.md](docs/FAQ.md) |
 | Look up a term | [docs/GLOSSARY.md](docs/GLOSSARY.md) |
 
@@ -275,9 +276,10 @@ and Pinecone are used on their free plans.
 
 ## Quick start
 
-**New here?** The [Start here guide](START_HERE.md) is the recommended entry point. It links every concept lesson to its matching lab and explains how to track your progress in your own clone.
+**New here?** [The dashboard](START_HERE.md) is the recommended entry point. It lists every unit in
+order, shows your progress, and tells you where to pick up again.
 
-You need Python 3.11 or later, git and a terminal. [Lab 0](docs/00-setup.md) has the full
+You need Python 3.11 or later, git and a terminal. [Unit 00](units/00-setup.md) has the full
 instructions, including how to get each API key.
 
 ```bash
@@ -286,11 +288,11 @@ git clone https://github.com/jasonsheinkopf/LLM-Agents-Workshop.git
 cd LLM-Agents-Workshop
 uv sync
 
-# 2. Check the reference solution without any keys: 45 offline tests
+# 2. Check the reference solution without any keys: 47 offline tests
 uv run pytest --impl solution
 
 # 3. Add your keys, then check they work
-cp .env.example .env                  # edit .env (see docs/00-setup.md)
+cp .env.example .env                  # edit .env (see units/00-setup.md)
 cd workshop
 uv run python -m gym_agent.doctor     # three PASS lines means you are ready
 cd ..                                # return to the repository root
@@ -304,23 +306,22 @@ uv run python -m gym_agent.memory ingest      # load the handbook into Pinecone,
 uv run python -m gym_agent.chat               # call the gym as Dana
 ```
 
-The work happens in `workshop/`, where each lab fills in a few `TODO(labN)` functions. `solution/`
-has the same files finished. `tests/` tells you when a lab is done:
+The work happens in `workshop/`, where each unit fills in a few `TODO(unitN)` functions.
+`solution/` has the same files finished. `tests/` tells you when a unit's code is done:
 
 ```bash
-uv run pytest tests/test_lab1_agent.py     # from the repo root: is Lab 1 done?
-uv run python scripts/catch_up.py 4        # behind? start Lab 4 from working code
+uv run pytest tests/test_unit01_agent.py   # from the repo root: is Unit 1's code done?
+uv run python scripts/progress.py          # check every unit and update the dashboard
+uv run python scripts/catch_up.py 4        # behind? start Unit 4 from working code
 ```
 
 ## Project status
 
-**Available now.** The starter code and reference solution, seven labs, 45 offline tests that run
+**Available now.** The starter code and reference solution, eight unit pages with a local progress dashboard, 47 offline tests that run
 in CI, the evaluation set and graders, the facilitator guide, the design notes, and the participant
 handouts.
 
-**Available to read.** Seven written [concept lessons](START_HERE.md) adapt the planned video narration and lead directly into the hands-on labs. The course can be completed without video.
-
-**In development.** A six-part companion video series, one episode per technical block. Drafts exist and none are published; the written lessons provide the explanations in the meantime.
+**In development.** A six-part companion video series, one episode per technical block. Drafts exist and none are published; the unit pages provide the explanations in the meantime.
 
 **Not claimed.** This workshop has not yet been taught to a cohort. The agenda timings are a
 design. There are no participant outcomes, follow-up data or adoption numbers, and the example

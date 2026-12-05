@@ -11,7 +11,7 @@ canvas before anyone leaves.
 
 &nbsp;
 
-**2. Where were you stuck longest today?** (Be specific: which lab, which step.)
+**2. Where were you stuck longest today?** (Be specific: which unit, which step.)
 
 &nbsp;
 
@@ -32,6 +32,6 @@ enough to ship?** (The same question as before the workshop.)
 | Question | Used for |
 |---|---|
 | 1 | Reaction. Which blocks to protect when time is short |
-| 2 | The labs. An answer that shows up three times becomes a fix in the lab README and a line in [TROUBLESHOOTING.md](../docs/TROUBLESHOOTING.md) before the next room |
+| 2 | The units. An answer that shows up three times becomes a fix in the unit page and a line in [TROUBLESHOOTING.md](../docs/TROUBLESHOOTING.md) before the next room |
 | 3 | Learning. Compare with the same question in the pre-work |
 | 4 | Follow-through. This sentence is quoted back in the day-30 email |

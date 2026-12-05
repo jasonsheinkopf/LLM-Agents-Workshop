@@ -7,7 +7,7 @@ Short answers to the questions that come up. Errors with exact fixes are in
 
 **What if I've never used Python?**
 This workshop is not the place to learn Python from zero. If you can read a function and change a
-few lines, you'll be fine: every lab is a handful of short functions, and the answer is always in
+few lines, you'll be fine: every unit is a handful of short functions, and the answer is always in
 `solution/`. If `def` and `return` are new to you, do a one-day Python intro first, then come back.
 
 **What if I don't want to pay for OpenAI?**
@@ -32,24 +32,24 @@ Everything runs on Windows with PowerShell. Use `Copy-Item .env.example .env` in
 `uv run`). WSL also works and is closer to the workshop's terminal output.
 
 **What if I'd rather use pip, conda, or Poetry?**
-See the "Prefer pip?" note in [Lab 0](00-setup.md). Then drop `uv run` from every command. `uv` is
+See the "Prefer pip?" note in [Unit 00](../units/00-setup.md). Then drop `uv run` from every command. `uv` is
 recommended only because it pins the exact library versions the workshop was tested with.
 
-**What if I want the ideas, not the labs?**
-Read the "idea in two minutes" section at the top of each lab page, and
+**What if I want the ideas, not the units?**
+Read the "Concept overview" section near the top of each unit page, and
 [docs/ARCHITECTURE.md](ARCHITECTURE.md). Neither needs any code.
 
 ## While you work
 
-**What if I'm stuck on a lab?**
-In this order: (1) run that lab's tests and read the *first* failure's message, which names the
-function and what it expected; (2) `grep -n "TODO(labN)" workshop/` to see what's left;
+**What if I'm stuck on a unit?**
+In this order: (1) run that unit's tests and read the *first* failure's message, which names the
+function and what it expected; (2) `grep -n "TODO(unitN)" workshop/` to see what's left;
 (3) `diff workshop/gym_agent/<file>.py solution/gym_agent/<file>.py` to compare with the answer.
 Copying the answer is allowed. Understanding it is the point; the tests only check that it works.
 
 **What if the tests pass but the real run looks wrong?**
 The tests use a fake model, so they can't catch a bad prompt or a bad model answer. For the real
-run, open the trace in Langfuse (Lab 2) and read what the model was actually sent. Nine times out
+run, open the trace in Langfuse (Unit 2) and read what the model was actually sent. Nine times out
 of ten the fix is there.
 
 **What if my scores are different from the README's?**
@@ -58,7 +58,7 @@ may differ. Compare runs against *each other*, not against the README. The shape
 regresses on honesty and safety, memory lifts knowledge, tools lift booking.
 
 **What if the judge disagrees with the human grades?**
-That's the lesson of Lab 3, not a bug. Below ~90% agreement, read the disagreements, tighten
+That's the lesson of Unit 3, not a bug. Below ~90% agreement, read the disagreements, tighten
 `JUDGE_PROMPT` in `evaluators.py`, and re-run `calibrate_judge`. If it's still low, try a stronger
 `JUDGE_MODEL`. Never trust experiment scores from a judge you haven't calibrated.
 
@@ -71,7 +71,7 @@ Add the case to `agent_cases.jsonl` so it's tested forever.
 Replace `data/handbook.md` (keep `## ` headings: that's the chunk boundary), re-run
 `memory ingest`, then rewrite `data/evals/retrieval_cases.jsonl` for your sections. The rest of the
 code doesn't change. To change the business entirely, also replace `schedule.json`,
-`callers.json`, the prompts and the eval cases; see [labs/07-ship-it](../labs/07-ship-it/).
+`callers.json`, the prompts and the eval cases; see [Unit 7](../units/07-make-it-yours.md).
 
 **What if I want to use a different vector database?**
 Implement the four-method `VectorStore` protocol in `memory.py` (`upsert`, `query`, `delete_prefix`,
@@ -83,7 +83,7 @@ OpenAI-compatible endpoint works by setting `OPENAI_BASE_URL`. For native SDKs y
 `llm.py` and `_model_call` in `agent.py`; the rest of the workshop (traces, evals, memory, guardrails,
 MCP) is provider-neutral.
 
-**What if a lab's "real run" costs more than I expected?**
+**What if a unit's "real run" costs more than I expected?**
 It shouldn't: the whole workshop is under $2 on `gpt-5-mini`. Experiments are the most expensive step
 (19 cases × a few calls each). Use `--limit 5` while iterating, and check Usage on
 platform.openai.com. If a loop ever ran away, `AGENT_MAX_STEPS` (default 6) is the brake.
