@@ -1,4 +1,4 @@
-"""Tools (Lab 5): what the agent can *do*.
+"""Tools (Unit 5): what the agent can *do*.
 
 A tool is three things the model reads (a name, a description and a JSON schema for its
 arguments) plus a plain Python function that your code runs. The description is a prompt, so
@@ -8,14 +8,14 @@ The schemas below are generated from the Pydantic models in guardrails.py, so th
 model sees and the validation your code runs can never drift apart.
 """
 
-from __future__ import annotations
+from __future__ import annotations  # lets type hints name classes before they're defined
 
-import secrets
-from collections.abc import Callable
-from dataclasses import dataclass, field
-from typing import Any
+import secrets  # unguessable random codes, for booking confirmations
+from collections.abc import Callable  # the type of "a function": used in IMPLEMENTATIONS below
+from dataclasses import dataclass, field  # @dataclass writes __init__ for you
+from typing import Any  # "any type"
 
-from langfuse import get_client
+from langfuse import get_client  # Unit 2: traces each tool call as a `tool` observation
 
 from .guardrails import (
     ARG_MODELS,
@@ -28,7 +28,7 @@ from .guardrails import (
     TransferToStaffArgs,
     validate_call,
 )
-from .gym import BookingStore, load_callers, load_classes
+from .gym import BookingStore, load_callers, load_classes  # the fictional gym's data
 
 DESCRIPTIONS = {
     "check_schedule": (
@@ -61,11 +61,11 @@ DESCRIPTIONS = {
 
 def tool_specs(names: list[str]) -> list[dict]:
     """The OpenAI `tools=[...]` list: name + description + JSON schema, for each tool."""
-    # TODO(lab5): replace `return []` with one entry per name in `names`:
+    # TODO(unit5): replace `return []` with one entry per name in `names`:
     #   {"type": "function", "function": {"name": ..., "description": ..., "parameters": ...}}
     #   The description comes from DESCRIPTIONS. The parameters are the JSON schema of the tool's
     #   Pydantic model in ARG_MODELS, so the contract the model sees is the one validate_call checks.
-    return []  # placeholder until Lab 5: the agent is offered no tools, and only talks
+    return []  # placeholder until Unit 5: the agent is offered no tools, and only talks
 
 
 @dataclass
@@ -139,7 +139,7 @@ def book_class(ctx: CallContext, args: BookClassArgs) -> dict:
     pending = ctx.pending.get(args.confirmation_code.upper())
     if pending is None:
         raise ToolError("That confirmation code is not valid. Call book_class without a code first.")
-    # TODO(lab5): add the confirmation guardrail here: two more checks, each raising ToolError with
+    # TODO(unit5): add the confirmation guardrail here: two more checks, each raising ToolError with
     #   a message the model can act on.
     #   1. ctx.turn <= pending.issued_on_turn: the caller hasn't spoken since the summary, so the
     #      model is trying to confirm on the caller's behalf.

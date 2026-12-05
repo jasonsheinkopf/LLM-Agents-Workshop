@@ -24,6 +24,9 @@ package = false            # this repo is a workshop, not a library: run code wi
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+markers = [
+    "provided: checks code that is written for you, so it passes before you start (not counted as your progress)",
+]
 
 [tool.ruff]
 line-length = 100

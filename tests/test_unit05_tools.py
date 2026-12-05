@@ -1,4 +1,4 @@
-"""Lab 5: tool schemas, guardrails, the two-step booking, and the agent loop."""
+"""Unit 5: tool schemas, guardrails, the two-step booking, and the agent loop."""
 
 import json
 

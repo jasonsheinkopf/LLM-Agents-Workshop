@@ -1,4 +1,4 @@
-"""Lab 4: chunk -> embed -> store, retrieval, and per-caller memories (with an in-memory store)."""
+"""Unit 4: chunk -> embed -> store, retrieval, and per-caller memories (with an in-memory store)."""
 
 import json
 
@@ -55,6 +55,7 @@ def test_caller_memories_are_filtered_by_caller(llm, store):
     assert mem.recall("dana", "son") == []
 
 
+@pytest.mark.provided  # checks code written for you: passes before you start
 def test_extract_facts_reads_json(llm, store):
     from gym_agent.memory import CallerMemory
 

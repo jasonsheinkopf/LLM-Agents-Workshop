@@ -1,4 +1,4 @@
-"""Lab 6: the same tools over MCP. Connects to the server in-process, no subprocess needed."""
+"""Unit 6: the same tools over MCP. Connects to the server in-process, no subprocess needed."""
 
 import asyncio
 

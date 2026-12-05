@@ -1,4 +1,4 @@
-"""Lab 1: your first agent call. One model call with a system prompt, plus conversation history."""
+"""Unit 1: your first agent call. One model call with a system prompt, plus conversation history."""
 
 from helpers import make_agent, system_message
 

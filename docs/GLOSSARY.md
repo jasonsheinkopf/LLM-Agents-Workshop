@@ -1,8 +1,8 @@
 # Glossary
 
-Every term the workshop uses, in a sentence or two, with the lab where you meet it.
+Every term the workshop uses, in a sentence or two, with the unit where you meet it.
 
-| Term | Meaning | Lab |
+| Term | Meaning | Unit |
 |---|---|---|
 | **LLM** | A model trained to predict the next token of text. Its weights are frozen after training. | 1 |
 | **Token** | A chunk of text (roughly ¾ of a word) that models read and write. You pay per token. | 1 |

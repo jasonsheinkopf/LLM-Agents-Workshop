@@ -1,4 +1,4 @@
-"""Guardrails (Lab 5): the model proposes, your code decides.
+"""Guardrails (Unit 5): the model proposes, your code decides.
 
 The model only writes text. A "tool call" is the model *asking* your code to do something. Every
 rule that matters is enforced here, in code the model cannot talk its way past:
@@ -15,11 +15,14 @@ rule that matters is enforced here, in code the model cannot talk its way past:
    system prompt tells the model to treat them as information, not instructions.
 """
 
-from __future__ import annotations
+from __future__ import annotations  # lets type hints name classes before they're defined
 
-import json
-from typing import Literal
+import json  # the model sends tool arguments as a JSON string
+from typing import Literal  # "one of these exact values", e.g. the days of the week
 
+# Pydantic checks data against a class: wrong types or out-of-range values raise ValidationError.
+# BaseModel is the class to inherit from; Field adds limits (ge = "greater or equal") and a
+# description that ends up in the JSON schema the model reads.
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 
@@ -88,7 +91,7 @@ def validate_call(name: str, raw_arguments: str, allowed: set[str]) -> BaseModel
     `raw_arguments` is the JSON string the model wrote. Returns the tool's Pydantic arguments
     object. Raises ToolError, with a message the model can act on, if the call is refused.
     """
-    # TODO(lab5): three checks, in this order, each raising ToolError. Then delete the two
+    # TODO(unit5): three checks, in this order, each raising ToolError. Then delete the two
     #   placeholder lines at the end of this function.
     #   1. Allow-list: refuse a name that isn't in `allowed`. The test looks for "Unknown tool".
     #   2. JSON: parse raw_arguments (treat an empty string as "{}"). On json.JSONDecodeError,
@@ -98,7 +101,7 @@ def validate_call(name: str, raw_arguments: str, allowed: set[str]) -> BaseModel
     #      (err["msg"]), for each err in e.errors().
     #   Return the validated object.
     _ = (json, ValidationError)  # placeholder: both are imported for you
-    raise NotImplementedError("Lab 5: write validate_call (labs/05-tools/README.md)")
+    raise NotImplementedError("Unit 5: write validate_call (units/05-tools.md)")
 
 
 def as_tool_message(result: dict) -> str:

@@ -1,4 +1,4 @@
-"""Lab 2: traces. Every model call goes through Langfuse, and each turn is grouped by call."""
+"""Unit 2: traces. Every model call goes through Langfuse, and each turn is grouped by call."""
 
 import sys
 
@@ -43,6 +43,7 @@ def test_turn_sets_session_and_user(llm, monkeypatch):
     assert seen.get("user_id") == "dana"
 
 
+@pytest.mark.provided  # checks code written for you: passes before you start
 @pytest.mark.parametrize("caller", ["dana", "priya"])
 def test_each_call_gets_its_own_id(llm, caller):
     a = make_agent(llm)

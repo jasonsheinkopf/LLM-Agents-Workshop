@@ -1,11 +1,14 @@
-"""Lab 3: prompts in Langfuse, a test set, graders and an experiment task."""
+"""Unit 3: prompts in Langfuse, a test set, graders and an experiment task."""
 
 import json
 from types import SimpleNamespace
 
+import pytest
+
 from helpers import make_agent
 
 
+@pytest.mark.provided  # checks code written for you: passes before you start
 def test_prompt_falls_back_to_a_file_offline(tmp_path):
     from gym_agent.prompts import load_system_prompt
 
@@ -41,6 +44,7 @@ def test_prompt_is_fetched_by_label_from_langfuse(monkeypatch):
     assert p.langfuse_prompt is not None, "keep the prompt object so traces link to the version"
 
 
+@pytest.mark.provided  # checks code written for you: passes before you start
 def test_dataset_files_are_well_formed():
     from gym_agent.evals.cases import agent_cases, load_jsonl
 
@@ -52,6 +56,7 @@ def test_dataset_files_are_well_formed():
     assert all("human_pass" in r for r in load_jsonl("judge_calibration.jsonl"))
 
 
+@pytest.mark.provided  # checks code written for you: passes before you start
 def test_booking_policy_evaluator():
     from gym_agent.evals.evaluators import booking_policy
 
@@ -95,6 +100,7 @@ def test_run_case_plays_every_turn(llm):
     assert out["reply"] == "two" and len(out["transcript"]) == 4 and out["bookings"] == []
 
 
+@pytest.mark.provided  # checks code written for you: passes before you start
 def test_pass_rates_run_evaluator():
     from langfuse import Evaluation
 

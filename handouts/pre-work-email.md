@@ -15,8 +15,8 @@ writing code within the first half hour.
 
 To make that possible, three things before the day. Together they take about 25 minutes.
 
-**1. Set up your laptop (20 minutes).** Follow Lab 0:
-https://github.com/jasonsheinkopf/LLM-Agents-Workshop/blob/main/docs/00-setup.md
+**1. Set up your laptop (20 minutes).** Follow Unit 00:
+https://github.com/jasonsheinkopf/LLM-Agents-Workshop/blob/main/units/00-setup.md
 You are ready when this command prints three PASS lines:
 
 ```
