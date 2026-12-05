@@ -185,7 +185,7 @@ workshop $ uv run python -m gym_agent.chat
 ```
 
 `python -m gym_agent.chat` runs the module `chat.py` in the `gym_agent` package, which calls its
-[`main`](../workshop/gym_agent/chat.py#L33) function. Read `main` top to bottom. It does four things,
+[`main`](../workshop/gym_agent/chat.py#L34) function. Read `main` top to bottom. It does four things,
 each marked with a numbered comment:
 
 1. reads the command-line options (`--caller`, `--prompt-file`, ...);
@@ -198,7 +198,7 @@ it to the agent and prints what comes back. The agent itself lives in `agent.py`
 
 ### Stop 2: building the agent — `GymAgent.from_env()`
 
-In `agent.py`, read [`GymAgent.from_env`](../workshop/gym_agent/agent.py#L91). It creates a
+In `agent.py`, read [`GymAgent.from_env`](../workshop/gym_agent/agent.py#L93). It creates a
 `GymAgent`, setting up the services it needs from your `.env` settings (the agent itself isn't
 stored in `.env`; the keys and settings are):
 
@@ -232,15 +232,15 @@ without touching the program, compare versions side by side (`system_v1.md`, `v2
 Unit 3, version them in Langfuse and switch versions without changing code.
 
 **How does it reach the model?** On every turn, `Call.send` builds one `system` message: this text,
-a blank line, then that turn's **context** from [`Call._context`](../workshop/gym_agent/agent.py#L132)
+a blank line, then that turn's **context** from [`Call._context`](../workshop/gym_agent/agent.py#L134)
 (for now, one line from [`describe_caller`](../workshop/gym_agent/gym.py#L28), such as *"The caller
 is Dana Ortiz (+1-555-0101), not a member."*). The context changes from turn to turn, which is why
 the system message is rebuilt each time instead of being stored in the history.
 
 ### Stop 4: answering the phone — `GymAgent` vs `Call`
 
-Back in `agent.py`, [`GymAgent.start_call`](../workshop/gym_agent/agent.py#L114) creates a
-[`Call`](../workshop/gym_agent/agent.py#L119). Two classes, two lifetimes:
+Back in `agent.py`, [`GymAgent.start_call`](../workshop/gym_agent/agent.py#L116) creates a
+[`Call`](../workshop/gym_agent/agent.py#L121). Two classes, two lifetimes:
 
 | | `GymAgent` | `Call` |
 |---|---|---|
@@ -278,8 +278,8 @@ sequenceDiagram
   chat-->>You: print the reply
 ```
 
-Open [`Call.send`](../workshop/gym_agent/agent.py#L174) and
-[`Call._model_call`](../workshop/gym_agent/agent.py#L150). Each one ends in
+Open [`Call.send`](../workshop/gym_agent/agent.py#L176) and
+[`Call._model_call`](../workshop/gym_agent/agent.py#L152). Each one ends in
 `raise NotImplementedError(...)`, with `TODO(unit1)` comments that list the steps: **these two are
 what you write in this unit.** Their other TODOs (`unit2`, `unit3`, `unit5`) are for later units:
 leave them where they are.
@@ -325,6 +325,23 @@ Unit 4 gives the agent memory.
 | `Call._context`: add memories and handbook | `agent.py` | Unit 4 |
 | everything in `tools.py`, `guardrails.py`, `memory.py`, `mcp_server.py` | | Units 4 to 6: skip |
 
+### Python you'll see in these files
+
+You don't need to write any of these today, but you'll read them in `agent.py` and `chat.py`.
+
+| You see | It means |
+|---|---|
+| `def send(self, user_text: str) -> TurnResult:` | Type hints: `user_text` should be a `str`, and the function returns a `TurnResult`. Python doesn't enforce them; they help you and your editor. |
+| `str \| None`, `list[dict]` | "A string, or `None`"; "a list of dictionaries". |
+| `prompt or load_system_prompt(...)` | Use `prompt` if it has a value, otherwise call the function. A short way to give a default. |
+| `A if condition else B` | One value or the other, in a single expression. |
+| `a = b = None` / `a, b = x, y` | Set two names to `None` at once / set two names in one line. |
+| `[spec["function"]["name"] for spec in specs]` | A list comprehension: a new list with one item for each `spec`, like a short `for` loop that appends. |
+| `text.startswith(("/good", "/bad"))` | True if `text` starts with either string. |
+| `text.partition(" ")[2]` | Everything after the first space (`"/bad too long"` gives `"too long"`). |
+| `@observe(...)` above a `def` | A decorator: it wraps the function to add behaviour, here recording a trace. Unit 2 covers it. |
+| `with something:` | Sets something up for the indented block and tidies it up afterwards. |
+
 ## 🛠 Build it
 
 > **How the TODOs work, in every unit.** Each piece of work is tagged `TODO(unitN)`. Do only this
@@ -332,7 +349,7 @@ Unit 4 gives the agent memory.
 > `raise NotImplementedError(...)` line marks a function the app can't run without. Once you've
 > written the function, delete that line. Leaving it in means your code never gets to run.
 
-### Step 1: one model call — [`Call._model_call`](../workshop/gym_agent/agent.py#L150)
+### Step 1: one model call — [`Call._model_call`](../workshop/gym_agent/agent.py#L152)
 
 `kwargs` already holds the model name and the messages. Make the call, and return the model's
 message (not the whole response). Replace the `raise NotImplementedError(...)` line with:
@@ -346,13 +363,13 @@ return resp.choices[0].message
 `create(model=..., messages=...)`. Leave the `TODO(unit3)` and `TODO(unit5)` comments above it
 where they are. Each of those units adds one option to `kwargs` before the call.
 
-### Step 2: one turn of the call — [`Call.send`](../workshop/gym_agent/agent.py#L174)
+### Step 2: one turn of the call — [`Call.send`](../workshop/gym_agent/agent.py#L176)
 
-Write these steps after the `self.ctx.turn += 1` line, which stays, and delete the
-`raise NotImplementedError(...)` line at the end of the method.
+Write your code in place of the `raise NotImplementedError(...)` line at the end of the method,
+below the `TODO` comments. Keep the `self.ctx.turn += 1` line and the comments: Unit 5 builds on them.
 
 1. Append the caller's message to `self.history` as `{"role": "user", "content": user_text}`.
-2. Build the system message: the prompt text (`self.agent.prompt.text`), a blank line, then `self._context(user_text)`.
+2. Build the system message: the prompt text (`self.agent.prompt.text`), a blank line, then `self._context(user_text)`. A blank line is two newlines: `f"{self.agent.prompt.text}\n\n{self._context(user_text)}"`.
 3. Call `self._model_call([system, *self.history])`. (`*self.history` spreads the history's messages into the new list, after the system message.)
 4. Append the reply to `self.history` as an `assistant` message.
 5. Return `TurnResult(reply=msg.content, prompt_version=self.agent.prompt.version)`.
@@ -400,7 +417,8 @@ workshop $ uv run python -m gym_agent.chat
 ```
 
 You're calling as **Dana** (`--caller` picks someone else). The banner shows what's switched on:
-`tools: none · memory: off · tracing: off`. That's right for now.
+`... | tools: none  |  memory: off  |  tracing: off`. That's right for now. If you already added
+Langfuse keys in Unit 00, you'll see `tracing: on` instead, which is fine: Unit 2 uses it.
 
 Try the phone call the day is built around, then a few more:
 
@@ -444,7 +462,7 @@ repo $ uv run python scripts/progress.py done 1
 ## Ceiling: if you finish early
 
 - Run `--caller priya` and ask about her membership. The model knows her name from `_context`, but nothing else.
-- Swap the prompt: `uv run python -m gym_agent.chat --prompt-file ../prompts/system_v1.md` uses the wordy v1 prompt instead of `system_v3.md`. Ask the same questions and compare. Keep the comparison in mind for Unit 3.
+- Swap the prompt: `workshop $ uv run python -m gym_agent.chat --prompt-file ../prompts/system_v1.md` uses the wordy v1 prompt instead of `system_v3.md`. Ask the same questions and compare. Keep the comparison in mind for Unit 3.
 - Read `describe_caller` in `gym.py`. It's the simplest kind of context: a fact your *code* knows and injects.
 
 ## Stuck?
@@ -453,7 +471,8 @@ repo $ uv run python scripts/progress.py done 1
 
 - `NotImplementedError: Unit 1: write Call.send` (or `Call._model_call`) after you've written the code: the `raise` line is still there, below your code. Delete it.
 - `No module named gym_agent`: you ran the chat from the repository root. `cd workshop` first.
-- `AttributeError: 'NoneType' object has no attribute 'content'`: `_model_call` returned the response, not `.choices[0].message`.
+- `AttributeError: 'NoneType' object has no attribute 'content'`: `_model_call` has no `return`, so it gives back `None`. Add `return resp.choices[0].message`.
+- `AttributeError: '...' object has no attribute 'content'` (the object is a `ChatCompletion`, or a `SimpleNamespace` in the tests): `_model_call` returned the whole response `resp`. Return `resp.choices[0].message`.
 - `test_conversation_history_is_kept` fails: you're not appending the assistant reply to `self.history`, or you're appending the system message too (don't; it's rebuilt every turn).
 - The chat replies but every answer ignores who is calling: the system message must include `self._context(user_text)`.
 

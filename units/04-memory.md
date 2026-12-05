@@ -149,8 +149,8 @@ and share one interface. Each function you write in `memory.py` ends in a
 | [`Handbook.search`](../workshop/gym_agent/memory.py#L183) | question → the closest sections | **you write it** |
 | [`CallerMemory.recall`](../workshop/gym_agent/memory.py#L224) | one caller's memories, filtered | **you write it** |
 | [`CallerMemory.remember`](../workshop/gym_agent/memory.py#L209), [`CallerMemory.extract_facts`](../workshop/gym_agent/memory.py#L237) | write memories after a call | written for you: read them |
-| [`Call._context`](../workshop/gym_agent/agent.py#L132) in `agent.py` | put memories and handbook on the desk | **you write it** |
-| [`Call.end`](../workshop/gym_agent/agent.py#L205) in `agent.py` | after the call, extract and store facts | written for you |
+| [`Call._context`](../workshop/gym_agent/agent.py#L134) in `agent.py` | put memories and handbook on the desk | **you write it** |
+| [`Call.end`](../workshop/gym_agent/agent.py#L207) in `agent.py` | after the call, extract and store facts | written for you |
 
 ## 🛠 Build it
 
@@ -182,7 +182,7 @@ That filter is a **privacy boundary**. Without it, Dana's memories ("son Sam, ag
 on Priya's call. `remember` (write) and `extract_facts` (an LLM pulls durable facts from a
 transcript) are written for you. Read them.
 
-### Step 5: put it on the desk — [`Call._context`](../workshop/gym_agent/agent.py#L132) in `agent.py`
+### Step 5: put it on the desk — [`Call._context`](../workshop/gym_agent/agent.py#L134) in `agent.py`
 
 This one has no placeholder to delete. Keep the caller line, and add two blocks before the
 `return`:
@@ -260,7 +260,7 @@ caller> Hi, is there a class my son could take this weekend?
 
 The second chat is a new call from Dana. It remembers Sam. Now try `--caller priya` and ask about
 "my son". She gets nothing of Dana's. Check what's stored with
-`uv run python -m gym_agent.memory recall dana`, and delete it with `memory forget dana`.
+`workshop $ uv run python -m gym_agent.memory recall dana`, and delete it with `memory forget dana`.
 
 <img src="../docs/img/langfuse-trace-retrievers.png" alt="A trace with recall_caller_memories and search_handbook retriever spans and the retrieved waiver policy" width="760">
 

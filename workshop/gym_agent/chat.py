@@ -5,6 +5,7 @@
     uv run python -m gym_agent.chat --prompt-label staging
     uv run python -m gym_agent.chat --prompt-file ../prompts/system_v1.md
     uv run python -m gym_agent.chat --no-tools --no-memory   # the agent as it was in Unit 1
+    uv run python -m gym_agent.chat -m "Hi" -m "Book it"     # send these messages, then hang up
 
 While chatting:
     /good, /bad <why>   score the last turn in Langfuse (this is how real traces become test cases)
@@ -12,7 +13,7 @@ While chatting:
     /end                hang up (writes long-term memories), then exit
 """
 
-from __future__ import annotations  # lets type hints name classes before they're defined
+from __future__ import annotations  # the same first line in every file here (agent.py explains it)
 
 import argparse  # reads the --caller, --prompt-file ... options you type after the command
 from pathlib import Path  # file paths that work on every OS
@@ -51,6 +52,7 @@ def main() -> None:
     call = agent.start_call(args.caller)  # a Call: this conversation's history lives in it
     lf = get_client()  # Langfuse; harmless when tracing is off
     # Only the tools the model is actually offered (none until Unit 5 writes tool_specs).
+    # A list comprehension: one name for each spec, the same as a for loop that appends.
     offered = [spec["function"]["name"] for spec in tool_specs(agent.tools)]
     console.print(Panel.fit(
         f"[bold]Ridgeline Climbing Gym[/] phone line  |  caller: [cyan]{args.caller}[/]  |  "
@@ -62,15 +64,22 @@ def main() -> None:
     last = None  # the last TurnResult, so /good, /bad and /trace know which turn you mean
     queue = list(args.message or [])  # messages given with -m, sent without waiting for typing
     while True:
-        text = queue.pop(0) if queue else (None if args.message else console.input("[bold blue]caller>[/] ").strip())
+        # The next message: the next -m message if any are left; if you used -m and they've all
+        # been sent, None (hang up); otherwise wait for you to type a line.
+        if queue:
+            text = queue.pop(0)
+        elif args.message:
+            text = None
+        else:
+            text = console.input("[bold blue]caller>[/] ").strip()
         if text is None or text in ("/end", "/quit", "/exit"):
             break
         if not text:
             continue
-        if text.startswith(("/good", "/bad")):
+        if text.startswith(("/good", "/bad")):  # a tuple: true if it starts with either
             if last and last.trace_id and langfuse_enabled():
                 good = text.startswith("/good")
-                comment = text.partition(" ")[2] or None
+                comment = text.partition(" ")[2] or None  # the words after "/bad", or None if none
                 lf.create_score(trace_id=last.trace_id, name="user_feedback", value=1 if good else 0,
                                 data_type="BOOLEAN", comment=comment)
                 console.print(f"[dim]scored the last turn {'good' if good else 'bad'} in Langfuse[/]")

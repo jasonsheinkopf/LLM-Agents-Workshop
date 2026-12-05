@@ -1,10 +1,12 @@
 """Maintainer check: the unit pages match the code, and every link in every Markdown file works.
 
-Runs with `--impl solution` only: the code links point at the untouched starter code in workshop/,
-which a learner's own edits are meant to change.
+Runs only with `--impl solution` and WORKSHOP_MAINTAINER=1 (CI sets it). The code links point at
+the untouched starter code in workshop/ and the dashboard must be empty, and a learner's own work is
+meant to change both, so these checks skip on a learner's machine.
 """
 
 import importlib.util
+import os
 from pathlib import Path
 
 import pytest
@@ -19,16 +21,19 @@ def _load(name):
     return module
 
 
+def _maintainer_only(request):
+    if request.config._workshop_impl != "solution" or os.environ.get("WORKSHOP_MAINTAINER") != "1":
+        pytest.skip("maintainer check: run with --impl solution and WORKSHOP_MAINTAINER=1")
+
+
 def test_unit_pages_are_in_sync_and_links_resolve(request):
-    if request.config._workshop_impl != "solution":
-        pytest.skip("maintainer check: run with --impl solution")
+    _maintainer_only(request)
     problems = _load("sync_docs").run(check=True)
     assert not problems, "\n".join(problems)
 
 
 def test_dashboard_is_committed_empty(request):
-    if request.config._workshop_impl != "solution":
-        pytest.skip("maintainer check: run with --impl solution")
+    _maintainer_only(request)
     progress = _load("progress")
     text = (REPO / "START_HERE.md").read_text()
     block = text[text.index(progress.START):text.index(progress.END) + len(progress.END)]

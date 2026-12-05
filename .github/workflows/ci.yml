@@ -16,5 +16,7 @@ jobs:
         run: uv run ruff check .
       - name: Offline tests (reference solution)
         run: uv run pytest --impl solution
+        env:
+          WORKSHOP_MAINTAINER: "1"
       - name: Starter code imports cleanly
         run: cd workshop && uv run python -c "import gym_agent.agent, gym_agent.chat, gym_agent.memory, gym_agent.mcp_server, gym_agent.evals.run_experiment"

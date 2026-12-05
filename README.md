@@ -288,7 +288,7 @@ git clone https://github.com/jasonsheinkopf/LLM-Agents-Workshop.git
 cd LLM-Agents-Workshop
 uv sync
 
-# 2. Check the reference solution without any keys: 47 offline tests
+# 2. Check the reference solution without any keys: 45 offline tests pass, 2 maintainer checks skip
 uv run pytest --impl solution
 
 # 3. Add your keys, then check they work

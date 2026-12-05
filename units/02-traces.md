@@ -124,8 +124,8 @@ why its arrow is dotted.
 | What | Where | Why it matters |
 |---|---|---|
 | The OpenAI client | [`get_client`](../workshop/gym_agent/llm.py#L12) in `llm.py` | Swap in Langfuse's drop-in wrapper, and every model call is recorded |
-| One turn | [`Call.send`](../workshop/gym_agent/agent.py#L174) in `agent.py` | Make the whole turn one trace, so its model call, retrievals and tool calls nest inside |
-| `/good`, `/bad`, `/trace` | [`main`](../workshop/gym_agent/chat.py#L33) in `chat.py` (written for you) | They use the `trace_id` your `send` returns |
+| One turn | [`Call.send`](../workshop/gym_agent/agent.py#L176) in `agent.py` | Make the whole turn one trace, so its model call, retrievals and tool calls nest inside |
+| `/good`, `/bad`, `/trace` | [`main`](../workshop/gym_agent/chat.py#L34) in `chat.py` (written for you) | They use the `trace_id` your `send` returns |
 
 ## 🛠 Build it
 
@@ -148,7 +148,7 @@ def get_client():
 
 That one import change traces every model call in the app.
 
-### Step 2: make each turn a trace — [`Call.send`](../workshop/gym_agent/agent.py#L174) in `agent.py`
+### Step 2: make each turn a trace — [`Call.send`](../workshop/gym_agent/agent.py#L176) in `agent.py`
 
 Without this step, each model call would be its own separate trace. To group a whole turn (and,
 later, its retrievals and tool calls) under one parent:
@@ -183,7 +183,7 @@ method changes.
 repo $ uv run pytest tests/test_unit01_agent.py tests/test_unit02_traces.py
 ```
 
-**Success:** every test passes. Two Unit 2 tests already pass before you start: they check code
+**Success:** every test passes. One Unit 2 test already passes before you start: it checks code
 written for you, so your dashboard counts only the three that check yours.
 
 ## Run it for real

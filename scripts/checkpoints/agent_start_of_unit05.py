@@ -45,7 +45,7 @@ ALL_TOOLS = ["check_schedule", "book_class", "lookup_member", "send_text", "sear
 GIVE_UP = "Sorry, I'm having trouble with that one. Let me transfer you to someone at the front desk."
 
 
-@dataclass  # generates __init__(reply, tool_calls=[], trace_id=None, prompt_version="")
+@dataclass  # writes __init__(reply, tool_calls=<a new empty list>, trace_id=None, prompt_version="")
 class TurnResult:
     """What one turn of a call returns: the reply, and from Unit 5 the tools used to reach it."""
 
@@ -76,12 +76,14 @@ class GymAgent:
         settings: Settings = SETTINGS,  # model name, step limit and so on, from .env
     ) -> None:
         self.client = client
+        # `A if condition else B` picks one value; list(...) copies it, so removing a tool below
+        # never changes ALL_TOOLS or the caller's list.
         self.tools = list(ALL_TOOLS if tools is None else tools)
         if handbook is None and "search_handbook" in self.tools:
             self.tools.remove("search_handbook")  # no handbook, no handbook tool
         self.handbook = handbook
         self.caller_memory = caller_memory
-        self.prompt = prompt or load_system_prompt(label=prompt_label)
+        self.prompt = prompt or load_system_prompt(label=prompt_label)  # `x or y`: y when x is None
         self.bookings = bookings if bookings is not None else BookingStore()
         self.settings = settings
 
@@ -103,10 +105,10 @@ class GymAgent:
         from .memory import CallerMemory, Handbook, PineconeStore  # Unit 4
 
         client = get_llm()  # the OpenAI client; it reads OPENAI_API_KEY from .env
-        handbook = caller_memory = None  # Units 1 to 3: no long-term memory yet
+        handbook = caller_memory = None  # both start as None. Units 1 to 3: no long-term memory yet
         store = PineconeStore.try_connect() if memory else None  # None until Unit 4's index exists
         if store is not None:
-            handbook, caller_memory = Handbook(client, store), CallerMemory(client, store)
+            handbook, caller_memory = Handbook(client, store), CallerMemory(client, store)  # two at once
         prompt = load_system_prompt(label=prompt_label, prompt_file=prompt_file)  # see prompts.py
         return cls(client, tools=tools, handbook=handbook, caller_memory=caller_memory, prompt=prompt,
                    bookings=bookings)
@@ -204,6 +206,7 @@ class Call:
             return []  # no memory, nothing to write (and no empty trace)
         return self._write_memories()
 
+    # @observe is a decorator: it wraps the method so each run is recorded (Unit 2 explains them).
     @observe(name="end-call")  # Unit 2: writing memories shows up as its own trace
     def _write_memories(self) -> list[str]:
         with propagate_attributes(session_id=self.call_id, user_id=self.caller_id):  # same session as the call

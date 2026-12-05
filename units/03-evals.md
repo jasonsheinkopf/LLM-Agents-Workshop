@@ -118,7 +118,7 @@ without changing what it does for a real caller.
 | What | Where | Status |
 |---|---|---|
 | Fetch the prompt by label | [`load_system_prompt`](../workshop/gym_agent/prompts.py#L36) in `prompts.py` | **you write it** |
-| Link each model call to its prompt version | [`Call._model_call`](../workshop/gym_agent/agent.py#L150) in `agent.py` | **you add one option** |
+| Link each model call to its prompt version | [`Call._model_call`](../workshop/gym_agent/agent.py#L152) in `agent.py` | **you add one option** |
 | Code-check grader | [`tool_use`](../workshop/gym_agent/evals/evaluators.py#L27) in `evals/evaluators.py` | **you write it** |
 | LLM-as-a-judge grader | [`judge_reply`](../workshop/gym_agent/evals/evaluators.py#L59) in `evals/evaluators.py` | **you write it** |
 | An example grader | [`booking_policy`](../workshop/gym_agent/evals/evaluators.py#L17) | written for you: read it first |
@@ -176,7 +176,7 @@ version = "fallback" if prompt.is_fallback else f"langfuse:v{prompt.version}"
 return SystemPrompt(text=prompt.compile(), version=version, langfuse_prompt=prompt)
 ```
 
-#### Step 3: link traces to prompt versions — [`Call._model_call`](../workshop/gym_agent/agent.py#L150)
+#### Step 3: link traces to prompt versions — [`Call._model_call`](../workshop/gym_agent/agent.py#L152)
 
 Complete the `TODO(unit3)`: pass `langfuse_prompt=self.agent.prompt.langfuse_prompt` to the model
 call (only when Langfuse is enabled and the prompt came from Langfuse). Now every generation shows
@@ -220,8 +220,9 @@ Write the other two, and delete the `raise NotImplementedError(...)` line in eac
 repo $ uv run pytest tests/test_unit03_evals.py
 ```
 
-**Success:** every test passes. Four already pass before you start (they check the dataset files
-and the code written for you); your dashboard counts the five that check your code.
+**Success:** every test passes. Five already pass before you start, once your Unit 1 code works
+(they check the dataset files and the code written for you); your dashboard counts only the four
+that check your code.
 
 ### Step 6: calibrate the judge before you trust it
 
