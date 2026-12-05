@@ -224,7 +224,7 @@ cd ..
 uv run pytest --impl solution
 ```
 
-**Success:** every test passes (a line of green dots, then `47 passed`, with no `failed`). This runs the finished
+**Success:** every test passes (a line of green dots, then `45 passed, 2 skipped`, with no `failed`; the two skipped are checks for the course maintainers). This runs the finished
 agent in `solution/`, with a fake model: it proves your Python environment works. It is **not** your
 progress, and it never ticks a unit.
 

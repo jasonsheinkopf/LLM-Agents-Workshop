@@ -92,6 +92,7 @@ def test_judge_survives_garbage(llm):
     assert judge_reply(llm, turns=["q"], reply="r", facts=["f"], must_not=[])["pass"] is False
 
 
+@pytest.mark.provided  # checks code written for you: passes once Unit 1 works
 def test_run_case_plays_every_turn(llm):
     from gym_agent.evals.task import run_case
 

@@ -146,7 +146,7 @@ flowchart LR
 | Allow-list, JSON and schema checks | [`validate_call`](../workshop/gym_agent/guardrails.py#L88) in `guardrails.py` | **you write it** |
 | The confirmation rule | [`book_class`](../workshop/gym_agent/tools.py#L117) in `tools.py` | **you finish it** |
 | Run one tool, trace it, turn errors into messages | [`run_tool`](../workshop/gym_agent/tools.py#L196) in `tools.py` | written for you |
-| Offer the tools; the loop | [`Call._model_call`](../workshop/gym_agent/agent.py#L150) and [`Call.send`](../workshop/gym_agent/agent.py#L174) in `agent.py` | **you write them** |
+| Offer the tools; the loop | [`Call._model_call`](../workshop/gym_agent/agent.py#L152) and [`Call.send`](../workshop/gym_agent/agent.py#L176) in `agent.py` | **you write them** |
 
 ## 🛠 Build it
 
@@ -177,7 +177,7 @@ The first step (no code → summary + code) is written. Complete the second: ref
 changed since the summary. Add both checks where the `TODO(unit5)` is, after the `if pending is
 None` check, because they need `pending`.
 
-### Step 4: the agent loop — [`Call._model_call`](../workshop/gym_agent/agent.py#L150) and [`Call.send`](../workshop/gym_agent/agent.py#L174)
+### Step 4: the agent loop — [`Call._model_call`](../workshop/gym_agent/agent.py#L152) and [`Call.send`](../workshop/gym_agent/agent.py#L176)
 
 1. In `_model_call`, offer the tools: `specs = tool_specs(self.agent.tools)`, and if there are any, `kwargs["tools"] = specs`.
 2. In `send`, replace the last three lines of your Unit 1 code (the model call, the history append and the `return`) with a loop of at most `settings.max_steps` steps. Keep everything above them, and keep the loop inside Unit 2's `with propagate_attributes(...)` block:
@@ -282,7 +282,7 @@ Write down which one it was.
 | | You're there when |
 |---|---|
 | **Floor** | You have tried all five, and can name one guardrail that held and the file it lives in |
-| **Target** | One input that got a poor answer (one of these, or a sixth of your own) is a new line in `data/evals/agent_cases.jsonl`, re-uploaded with `uv run python -m gym_agent.evals.upload_dataset` |
+| **Target** | One input that got a poor answer (one of these, or a sixth of your own) is a new line in `data/evals/agent_cases.jsonl`, re-uploaded with `workshop $ uv run python -m gym_agent.evals.upload_dataset` |
 | **Ceiling** | You fixed the right layer for that case, re-ran the experiment, and nothing else got worse |
 
 A new test case is one line. Copy the `g-injection` line in `agent_cases.jsonl`, give it a new

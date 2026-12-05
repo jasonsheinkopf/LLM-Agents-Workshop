@@ -22,9 +22,9 @@ When you change the agent:
 
 ```bash
 uv run ruff check .
-uv run pytest --impl solution                      # all units pass on the reference; workshop/ hasn't drifted;
-                                                   # every catch-up checkpoint passes its earlier units;
-                                                   # unit pages are in sync and every link resolves
+WORKSHOP_MAINTAINER=1 uv run pytest --impl solution   # all units pass on the reference; workshop/ hasn't drifted;
+                                                      # every catch-up checkpoint passes its earlier units;
+                                                      # unit pages are in sync and every link resolves
 grep -rn "TODO(unit" workshop/ | wc -l             # stubs are still there
 ```
 

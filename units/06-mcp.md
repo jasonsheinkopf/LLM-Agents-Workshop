@@ -17,7 +17,7 @@ By the end of this unit you can:
 
 | | You're there when |
 |---|---|
-| **Floor** (every pair, before the debrief) | `uv run python -m gym_agent.mcp_client` lists your three tools, and its booking comes back asking for confirmation |
+| **Floor** (every pair, before the debrief) | `workshop $ uv run python -m gym_agent.mcp_client` lists your three tools, and its booking comes back asking for confirmation |
 | **Target** (most pairs) | You have called a tool from the MCP Inspector, Claude Desktop or Claude Code, and read the validation error for an age of 400 |
 | **Ceiling** (if you finish early) | The tasks under [Ceiling](#ceiling-if-you-finish-early), below |
 

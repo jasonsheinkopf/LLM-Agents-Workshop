@@ -197,7 +197,7 @@ Pick a failing case in your last run (there's usually one). Then:
 2. **Fix the right layer.** A retrieval miss isn't fixed by prompt wording. A missing rule isn't fixed by more context.
 3. **If it's the prompt:** write `prompts/system_v4.md`, then `prompts push ... --label staging`.
 4. **Run the experiment on staging**, then compare with production. Did your fix break anything else?
-5. **Promote** only if it wins: `uv run python -m gym_agent.prompts promote <version>`.
+5. **Promote** only if it wins: `workshop $ uv run python -m gym_agent.prompts promote <version>`.
 
 ```bash
 workshop $ uv run python -m gym_agent.evals.upload_dataset
