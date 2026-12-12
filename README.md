@@ -58,14 +58,14 @@ Six decisions follow from that. Each one is visible somewhere in the materials.
 |---|---|---|
 | **Five observable outcomes, fixed first** | A list of topics says what was covered. It does not say what anyone can do | Every block produces one of the five outcomes. Fine-tuning, multi-agent orchestration, agent frameworks and deployment produce none, so they are not in the day |
 | **One scenario all day** | Attention spent learning a new example is attention not spent on the idea | The same phone call from 9:15 to 5:00. Each block fixes one thing the previous version of the agent could not do |
-| **Mostly building** | The outcomes are things people do, so most of the day is spent doing them | No explanation runs past 15 minutes. About three fifths of the working day is hands-on, and every lab ends at a checkpoint |
+| **Mostly building** | The outcomes are things people do, so most of the day is spent doing them | No explanation runs past 15 minutes. About three fifths of the working day is hands-on, and every unit ends at a checkpoint |
 | **Failure on purpose** | Agents fail in ordinary use. Finding the layer that failed is the skill | The bare model cannot book. The prompt that feels better breaks two rules. Retrieval misses at `k=1`. The red-team round exists to break the finished agent |
 | **Help that shrinks** | Following steps is not the same as being able to do the work | Blocks 1 and 2 are a code-along. From Block 3 the key parts are described, not given. The last two activities have no steps |
 | **It ends in the participant's own work** | A good day that changes nothing afterward has not worked | Each pair fills in a canvas for a workflow from their own job, names an owner, and is asked about it thirty days later |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/readme/time-and-help-dark.svg">
-  <img src="docs/img/readme/time-and-help-light.svg" width="100%" alt="Every block runs explain, demo, build, debrief. Of 390 working minutes, 18 percent is explanation and demo, 62 percent is building, 20 percent is checking and debriefing. The help on the lab page shrinks from a code-along in blocks 1 and 2, to described steps in blocks 3 to 5, to a challenge with no steps.">
+  <img src="docs/img/readme/time-and-help-light.svg" width="100%" alt="Every block runs explain, demo, build, debrief. Of 390 working minutes, 18 percent is explanation and demo, 62 percent is building, 20 percent is checking and debriefing. The help on the unit page shrinks from a code-along in blocks 1 and 2, to described steps in blocks 3 to 5, to a challenge with no steps.">
 </picture>
 
 The full reasoning, including what was left out and why, is in [docs/DESIGN.md](docs/DESIGN.md).
@@ -198,7 +198,7 @@ four ways.
 | What is checked | How | When |
 |---|---|---|
 | **Guided completion** | Offline tests for each unit. They need no keys and cost nothing, so "are you done?" has a yes-or-no answer | Every block |
-| **Independent change** | The red-team round has no steps. Every pair tries five hostile inputs and says what stopped each one. Pairs who get further write a failing input into the test set, fix the layer responsible and re-run the experiment | 3:40, and each lab's ceiling |
+| **Independent change** | The red-team round has no steps. Every pair tries five hostile inputs and says what stopped each one. Pairs who get further write a failing input into the test set, fix the layer responsible and re-run the experiment | 3:40, and each unit's ceiling |
 | **Diagnosis** | Each person explains a failure from its trace and names the layer. In the closing demos, each pair names the failing case they would fix next and where it lives | Every debrief, and the close |
 | **Transfer** | The workflow canvas and the [exit ticket](handouts/exit-ticket.md) on the day. One [email at day 30](handouts/follow-up-emails.md) asking what happened to the plan | The close, and afterward |
 

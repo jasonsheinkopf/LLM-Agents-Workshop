@@ -115,7 +115,7 @@ def backward(t: dict, theme: str) -> None:
     steps = [("Learner", ["Engineers who have", "called an LLM API"]),
              ("Outcomes", ["Build, diagnose,", "measure, guard, transfer"]),
              ("Evidence", ["Green tests, scoreboard,", "red-team record, canvas"]),
-             ("Exercises", ["Seven labs, each ending", "in a checkpoint"]),
+             ("Exercises", ["Seven units, each ending", "in a checkpoint"]),
              ("Agenda", ["Six blocks,", "9:00 to 5:00"])]
     s.text(0, 30, "DESIGNED IN THIS ORDER", 15, "muted", 600, spacing="1.6")
     cw, gap, y = 216, 30, 58
@@ -176,7 +176,7 @@ def time_and_help(t: dict, theme: str) -> None:
         s.text(ox + 16, y + 28, mode, 19, "ink", 700)
         s.text(ox + 524, y + 28, when, 15, "muted", 500, "end")
         s.text(ox + 16, y + 48, what, 15, "muted")
-    s.text(ox, 364, "Bar length: how much of the solution the lab page hands you.", 15, "faint")
+    s.text(ox, 364, "Bar length: how much of the solution the unit page hands you.", 15, "faint")
     s.save("time-and-help", theme)
 
 
