@@ -5,6 +5,8 @@
 > ⏱ **About 100 minutes on your own:** 10 min concepts, 75 min build, 15 min red-team round · 💲 cents · 🔑 Needs: all keys
 > **In a room (Block 5):** 15 min explain and demo, 40 min build, then the 20-minute red-team round.
 
+> 🎬 **Watch first (optional):** [Episode 5: AI Agent Tools: Taking Real Action](https://youtu.be/kely0G0jhEQ) (6:15).
+
 ## 🎯 Learning objectives
 
 By the end of this unit you can:

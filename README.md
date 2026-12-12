@@ -23,7 +23,7 @@ offline tests, an instructor's run of show and the participant handouts.
 
 ## Start here — take the workshop
 
-**Want to learn this rather than just browse the project? [Open your dashboard →](START_HERE.md).** Clone the repository, then follow eight units in order, from setup to your own workflow. Each unit page explains the idea, walks you through the code, has you build and test it, and links to the next. Your progress is tracked on your own computer from the unit tests. The videos are optional companions still in development.
+**Want to learn this rather than just browse the project? [Open your dashboard →](START_HERE.md).** Clone the repository, then follow eight units in order, from setup to your own workflow. Each unit page explains the idea, walks you through the code, has you build and test it, and links to the next. Your progress is tracked on your own computer from the unit tests. Each unit also has an optional [companion video](#companion-videos).
 
 [Start learning](START_HERE.md) · [Unit 00: Setup](units/00-setup.md) · [Teaching guide](docs/FACILITATOR.md)
 
@@ -37,6 +37,7 @@ offline tests, an instructor's run of show and the participant handouts.
 [Evidence](#evidence-from-evaluating-the-example-agent) ·
 [Running it](#running-it) ·
 [Quick start](#quick-start) ·
+[Videos](#companion-videos) ·
 [Status](#project-status)
 
 ---
@@ -315,13 +316,26 @@ uv run python scripts/progress.py          # check every unit and update the das
 uv run python scripts/catch_up.py 4        # behind? start Unit 4 from working code
 ```
 
+## Companion videos
+
+Six short episodes, one per technical block, in the *LLM Agents Unpacked* series.
+
+| Episode | Video | Length | Unit |
+|---|---|---|---|
+| 1 | [What Makes an AI Agent?](https://youtu.be/lHHGY8NDNT0) | 8:13 | [Unit 00](units/00-setup.md) and [Unit 01](units/01-first-agent.md) |
+| 2 | [Traces: See What Your AI Agent Did](https://youtu.be/ZzDvR6MtiIE) | 6:22 | [Unit 02](units/02-traces.md) |
+| 3 | [Evals: Prove Your AI Agent Works](https://youtu.be/M0FjDYg7oGk) | 8:57 | [Unit 03](units/03-evals.md) |
+| 4 | [AI Agent Memory: RAG & Vector Stores](https://youtu.be/6lP_R2X245s) | 9:40 | [Unit 04](units/04-memory.md) |
+| 5 | [AI Agent Tools: Taking Real Action](https://youtu.be/kely0G0jhEQ) | 6:15 | [Unit 05](units/05-tools.md) |
+| 6 | [MCP: One Plug for Every AI Tool](https://youtu.be/EXZszWHVfP4) | 2:22 | [Unit 06](units/06-mcp.md) and [Unit 07](units/07-make-it-yours.md) |
+
+Each episode is optional and short. Watch it, then do the unit it points to. The unit pages work on their own if you would rather read.
+
 ## Project status
 
 **Available now.** The starter code and reference solution, eight unit pages with a local progress dashboard, 47 offline tests that run
-in CI, the evaluation set and graders, the facilitator guide, the design notes, and the participant
-handouts.
-
-**In development.** A six-part companion video series, one episode per technical block. Drafts exist and none are published; the unit pages provide the explanations in the meantime.
+in CI, the evaluation set and graders, the facilitator guide, the design notes, the participant
+handouts, and six [companion videos](#companion-videos).
 
 **Not claimed.** This workshop has not yet been taught to a cohort. The agenda timings are a
 design. There are no participant outcomes, follow-up data or adoption numbers, and the example

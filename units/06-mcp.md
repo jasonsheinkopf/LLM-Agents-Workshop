@@ -5,6 +5,8 @@
 > ⏱ **About 40 minutes on your own:** 8 min concepts, 30 min build and connect, 5 min debrief · 💲 free · 🔑 Needs: nothing new (Pinecone optional, for `search_handbook`)
 > **In a room (Block 6):** 5 min explain and demo, 12 min build, 3 min debrief.
 
+> 🎬 **Watch first (optional):** [Episode 6: MCP: One Plug for Every AI Tool](https://youtu.be/EXZszWHVfP4) (2:22).
+
 ## 🎯 Learning objectives
 
 By the end of this unit you can:

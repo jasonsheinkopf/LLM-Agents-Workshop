@@ -5,6 +5,8 @@
 > ⏱ **About 80 minutes on your own:** 10 min concepts, 60 min build and run, 10 min debrief · 💲 cents · 🔑 Needs: `OPENAI_API_KEY`, `LANGFUSE_*`, `PINECONE_API_KEY` (see [Setup, step 4](00-setup.md#step-4-pinecone-needed-from-unit-4))
 > **In a room (Block 4):** 15 min explain and demo, 50 min build, 10 min debrief.
 
+> 🎬 **Watch first (optional):** [Episode 4: AI Agent Memory: RAG & Vector Stores](https://youtu.be/6lP_R2X245s) (9:40).
+
 ## 🎯 Learning objectives
 
 By the end of this unit you can:

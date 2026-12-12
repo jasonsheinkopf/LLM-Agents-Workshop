@@ -5,6 +5,8 @@
 > ⏱ **About 45 minutes on your own:** 8 min concepts, 30 min build and explore, 5 min debrief · 💲 cents · 🔑 Needs: `OPENAI_API_KEY`, `LANGFUSE_*` (see [Setup, step 3](00-setup.md#step-3-langfuse-needed-from-unit-2))
 > **In a room (Block 2):** 10 min explain and demo, 25 min build, 10 min debrief.
 
+> 🎬 **Watch first (optional):** [Episode 2: Traces: See What Your AI Agent Did](https://youtu.be/ZzDvR6MtiIE) (6:22).
+
 ## 🎯 Learning objectives
 
 By the end of this unit you can:

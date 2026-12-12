@@ -5,6 +5,8 @@
 > ⏱ **About 40 minutes on your own, plus an hour in the following week:** 8 min reading, 30 min on your canvas · 💲 cents · 🔑 Needs: all keys
 > **In a room (last block):** 25 min on your canvas, then 15 min of demos and the exit ticket.
 
+> 🎬 **Optional:** [Episode 6: MCP: One Plug for Every AI Tool](https://youtu.be/EXZszWHVfP4) (2:22) closes the course and leads into this unit.
+
 ## 🎯 Learning objectives
 
 By the end of this unit you can:
