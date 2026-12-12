@@ -5,6 +5,8 @@
 > ⏱ **About 20 minutes** · 💲 Free, except OpenAI usage (well under $2 for the whole workshop) · 🔑 Needs: an OpenAI account
 > **In a room:** this is the pre-work. Do it before the day, not on it. A laptop that is ready at 9:00 is worth ten minutes of building. If a step fails, send the instructor what you see.
 
+> 🎬 **Watch first (optional):** [Episode 1: What Makes an AI Agent?](https://youtu.be/lHHGY8NDNT0) (8:13). It sets up the course, then sends you here and on to Unit 01.
+
 ## 🎯 Learning objectives
 
 By the end of this unit you can:

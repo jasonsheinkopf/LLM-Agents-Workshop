@@ -5,6 +5,8 @@
 > ⏱ **About 80 minutes on your own:** 10 min concepts, 60 min build and experiments, 10 min debrief · 💲 about $0.10 to $0.30 · 🔑 Needs: `OPENAI_API_KEY`, `LANGFUSE_*`
 > **In a room (Block 3):** 15 min explain and demo, 50 min build, 10 min debrief.
 
+> 🎬 **Watch first (optional):** [Episode 3: Evals: Prove Your AI Agent Works](https://youtu.be/M0FjDYg7oGk) (8:57).
+
 ## 🎯 Learning objectives
 
 By the end of this unit you can:

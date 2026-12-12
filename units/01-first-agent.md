@@ -5,6 +5,8 @@
 > ⏱ **About 60 minutes on your own:** 10 min overview, 10 min code walkthrough, 30 min build, 10 min debrief · 💲 a few cents · 🔑 Needs: `OPENAI_API_KEY`
 > **In a room (Block 1):** 10 min explain and demo, 25 min build, 10 min debrief.
 
+> 🎬 **Watch first (optional):** [Episode 1: What Makes an AI Agent?](https://youtu.be/lHHGY8NDNT0) (8:13). It covers the overview below: the model, the three gaps, and the loop.
+
 ## 🎯 Learning objectives
 
 By the end of this unit you can:

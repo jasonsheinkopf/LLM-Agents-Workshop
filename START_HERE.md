@@ -62,6 +62,21 @@ pick up again.
 5. **Debrief**: answer the questions, add your row to the workflow canvas, then mark it done.
 6. **Next**: every page ends with a link to the next unit and back here.
 
+## Companion videos (optional)
+
+Each unit page starts with a link to its episode. All six:
+
+| Episode | Video | Length | Unit |
+|---|---|---|---|
+| 1 | [What Makes an AI Agent?](https://youtu.be/lHHGY8NDNT0) | 8:13 | [Unit 00](units/00-setup.md) and [Unit 01](units/01-first-agent.md) |
+| 2 | [Traces: See What Your AI Agent Did](https://youtu.be/ZzDvR6MtiIE) | 6:22 | [Unit 02](units/02-traces.md) |
+| 3 | [Evals: Prove Your AI Agent Works](https://youtu.be/M0FjDYg7oGk) | 8:57 | [Unit 03](units/03-evals.md) |
+| 4 | [AI Agent Memory: RAG & Vector Stores](https://youtu.be/6lP_R2X245s) | 9:40 | [Unit 04](units/04-memory.md) |
+| 5 | [AI Agent Tools: Taking Real Action](https://youtu.be/kely0G0jhEQ) | 6:15 | [Unit 05](units/05-tools.md) |
+| 6 | [MCP: One Plug for Every AI Tool](https://youtu.be/EXZszWHVfP4) | 2:22 | [Unit 06](units/06-mcp.md) and [Unit 07](units/07-make-it-yours.md) |
+
+Each episode is optional and short. Watch it, then do the unit it points to. The unit pages work on their own if you would rather read.
+
 ## Get the code
 
 You change files as you learn, so **clone the project rather than reading it on GitHub**:
