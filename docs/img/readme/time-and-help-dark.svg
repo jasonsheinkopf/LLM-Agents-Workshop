@@ -52,5 +52,5 @@
   <text x="676" y="276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#f0f6fc" text-anchor="start">Challenge</text>
   <text x="1184" y="276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#9198a1" text-anchor="end">Red team, last block</text>
   <text x="676" y="296" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9198a1" text-anchor="start">An outcome and constraints, no steps</text>
-  <text x="660" y="364" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#656c76" text-anchor="start">Bar length: how much of the solution the lab page hands you.</text>
+  <text x="660" y="364" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#656c76" text-anchor="start">Bar length: how much of the solution the unit page hands you.</text>
 </svg>

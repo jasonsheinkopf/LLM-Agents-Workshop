@@ -29,7 +29,7 @@
   <circle cx="768" cy="92" r="15" fill="#2a78d6"/>
   <text x="768" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
   <text x="794" y="99" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start">Exercises</text>
-  <text x="756" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">Seven labs, each ending</text>
+  <text x="756" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">Seven units, each ending</text>
   <text x="756" y="168" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#59636e" text-anchor="start">in a checkpoint</text>
   <line x1="959" y1="133" x2="977" y2="133" stroke="#818b98" stroke-width="2" stroke-linecap="round"/>
   <path d="M970,127 L979,133 L970,139" fill="none" stroke="#818b98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
